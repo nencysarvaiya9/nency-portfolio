@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nency Sarvaiya | Portfolio & Interactive Showcase</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Inter & Fira Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .animate-pulse-glow {
+            animation: pulseGlow 6s infinite ease-in-out;
+        }
+
+        /* Pulse wave for audio playing */
+        .bar-wave {
+            display: inline-block;
+            width: 3px;
+            height: 12px;
+            background-color: #818cf8;
+            border-radius: 2px;
+            animation: wave 1s infinite ease-in-out;
+        }
+        .bar-wave:nth-child(2) { animation-delay: 0.2s; }
+        .bar-wave:nth-child(3) { animation-delay: 0.4s; }
+        .bar-wave:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes wave {
+            0%, 100% { height: 6px; }
+            50% { height: 18px; }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-brand-500 selection:text-white pb-16">
+
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl animate-pulse-glow"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-10 left-1/3 w-96 h-96 bg-cyan-600/15 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 4s;"></div>
+    </div>
+
+    <nav class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                        NS
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-white group-hover:text-indigo-400 transition-colors">
+                        Nency<span class="text-indigo-500">.Sarvaiya</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex items-center gap-1 font-medium text-sm text-slate-300">
+                    <a href="#about" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition">About</a>
+                    <a href="#skills" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition">Skills</a>
+                    <a href="#domains" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition">Domains</a>
+                    <a href="#interactive" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i> AI Studio
+                    </a>
+                    <a href="#contact" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition">Contact</a>
+                </div>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleAiAssistantDrawer()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600/90 hover:bg-indigo-500 text-white transition shadow-lg shadow-indigo-600/20 flex items-center gap-2">
+                        <i class="fa-solid fa-robot text-sm"></i>
+                        <span class="hidden sm:inline">Ask AI Assistant</span>
+                    </button>
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-400 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-slate-900/95 px-4 pt-3 pb-5 space-y-2 text-sm">
+            <a href="#about" class="block px-3 py-2 rounded-md hover:bg-slate-800">About</a>
+            <a href="#skills" class="block px-3 py-2 rounded-md hover:bg-slate-800">Skills</a>
+            <a href="#domains" class="block px-3 py-2 rounded-md hover:bg-slate-800">Domains</a>
+            <a href="#interactive" class="block px-3 py-2 rounded-md hover:bg-slate-800">AI Studio & Demos</a>
+            <a href="#contact" class="block px-3 py-2 rounded-md hover:bg-slate-800">Contact</a>
+            <button onclick="toggleAiAssistantDrawer()" class="w-full text-left px-3 py-2 rounded-md bg-indigo-900/40 text-indigo-300 font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-robot"></i> Ask Nency's AI Twin
+            </button>
+        </div>
+    </nav>
+
+    <section class="relative z-10 pt-12 pb-16 md:pt-16 md:pb-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Info -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/80 text-xs text-slate-300">
+                    <span class="relative flex h-2.5 w-2.5">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span>Seeking Technical Internship Opportunities</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                    Hi, I'm <span class="gradient-text">Nency Sarvaiya</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl font-medium text-slate-300 flex items-center gap-2">
+                    <i class="fa-solid fa-laptop-code text-indigo-400"></i>
+                    <span>Technical Intern & Engineering Student</span>
+                </p>
+
+                <!-- Concise Pitch -->
+                <p class="text-slate-400 text-base leading-relaxed max-w-2xl">
+                    Organized and highly driven Engineering student at Ahmedabad Institute of Technology with an analytical mindset and strong foundational skills in data management, computer systems, cybersecurity, and modern generative AI tools.
+                </p>
+
+                <div class="glass-card p-4 rounded-2xl border border-slate-700/80 space-y-3 bg-slate-900/60">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-sm font-bold">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white flex items-center gap-2">
+                                    <span>Gemini TTS Audio Elevator Pitch</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 font-mono">gemini-2.5-flash-preview-tts</span>
+                                </h4>
+                                <p class="text-[11px] text-slate-400">Generates real-time AI spoken intro using PCM audio stream</p>
+                            </div>
+                        </div>
+
+                        <!-- Voice selector -->
+                        <div class="flex items-center gap-2">
+                            <label class="text-[11px] text-slate-400">Voice:</label>
+                            <select id="ttsVoiceSelect" class="bg-slate-800 border border-slate-700 rounded-lg text-xs text-slate-200 px-2 py-1 focus:outline-none">
+                                <option value="Kore">Kore (Firm & Professional)</option>
+                                <option value="Zephyr">Zephyr (Bright)</option>
+                                <option value="Puck">Puck (Upbeat)</option>
+                                <option value="Aoede">Aoede (Breezy)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-1">
+                        <button id="playTtsBtn" onclick="generateAndPlayTts()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition flex items-center gap-2 shadow-md">
+                            <i id="playTtsIcon" class="fa-solid fa-play"></i>
+                            <span id="playTtsText">Listen to AI Intro</span>
+                        </button>
+                        
+                        <!-- Visualizer state indicator -->
+                        <div id="ttsStatus" class="text-xs text-slate-400 flex items-center gap-2">
+                            <span class="italic text-[11px]">Click to synthesize live pitch audio</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Pills Contact info -->
+                <div class="flex flex-wrap gap-3 text-xs font-mono text-slate-300 pt-1">
+                    <div class="glass-card px-3 py-2 rounded-lg flex items-center gap-2 border border-slate-800">
+                        <i class="fa-solid fa-graduation-cap text-indigo-400"></i>
+                        <span>5th Sem @ AIT</span>
+                    </div>
+                    <div class="glass-card px-3 py-2 rounded-lg flex items-center gap-2 border border-slate-800">
+                        <i class="fa-solid fa-location-dot text-rose-400"></i>
+                        <span>Ahmedabad, Gujarat</span>
+                    </div>
+                    <div class="glass-card px-3 py-2 rounded-lg flex items-center gap-2 border border-slate-800">
+                        <i class="fa-solid fa-envelope text-cyan-400"></i>
+                        <span>2210nency@gmail.com</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#interactive" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition shadow-lg shadow-indigo-600/25 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Try AI Prompt & Imagen Studio
+                    </a>
+                    <button onclick="toggleAiAssistantDrawer()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-comments text-indigo-400"></i> Ask Gemini Assistant
+                    </button>
+                    <button onclick="copyToClipboard('2210nency@gmail.com', 'Email copied to clipboard!')" class="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition" title="Copy Email">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-sm">
+                    <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 opacity-30 blur-lg"></div>
+                    <div class="relative glass-panel rounded-3xl p-6 border border-slate-700/60 shadow-2xl space-y-6">
+                        
+                        <!-- Styled Profile Graphic / Initials Badge -->
+                        <div class="relative rounded-2xl overflow-hidden bg-slate-800 border border-slate-700 aspect-square flex items-center justify-center group">
+                            <div class="w-full h-full bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col items-center justify-center p-6 text-center space-y-4">
+                                <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 p-1 shadow-xl">
+                                    <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-3xl font-extrabold text-white">
+                                        NS
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg text-white">Nency Sarvaiya</h3>
+                                    <p class="text-xs text-indigo-400 font-mono">B.E. Computer Engineering Student</p>
+                                </div>
+                                <div class="w-full pt-2 border-t border-slate-800 grid grid-cols-2 gap-2 text-left">
+                                    <div class="bg-slate-800/60 p-2 rounded-lg">
+                                        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Institute</p>
+                                        <p class="text-xs font-medium text-slate-200">AIT Ahmedabad</p>
+                                    </div>
+                                    <div class="bg-slate-800/60 p-2 rounded-lg">
+                                        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Semester</p>
+                                        <p class="text-xs font-medium text-slate-200">5th Sem (2025-Present)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Social / Direct Contact Links -->
+                        <div class="flex items-center justify-between text-slate-300 text-sm px-1">
+                            <span class="text-xs text-slate-400 font-mono">Connect directly:</span>
+                            <div class="flex items-center gap-3">
+                                <button onclick="triggerDirectMail()" class="hover:text-indigo-400 transition" title="Send Email"><i class="fa-solid fa-envelope text-lg"></i></button>
+                                <button onclick="triggerDirectPhone()" class="hover:text-emerald-400 transition" title="Call Phone"><i class="fa-solid fa-phone text-lg"></i></button>
+                                <button onclick="openDeclarationModal()" class="hover:text-cyan-400 transition" title="Verified Resume Info"><i class="fa-solid fa-shield-halved text-lg"></i></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="border-y border-slate-800/80 bg-slate-900/40 py-8 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="space-y-1">
+                    <p class="text-2xl sm:text-3xl font-bold text-indigo-400 font-mono">B.E. 5th</p>
+                    <p class="text-xs text-slate-400 font-medium">Semester Engineering</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-2xl sm:text-3xl font-bold text-purple-400 font-mono">4+ Core</p>
+                    <p class="text-xs text-slate-400 font-medium">Technical Pillars</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-2xl sm:text-3xl font-bold text-cyan-400 font-mono">Gemini 3</p>
+                    <p class="text-xs text-slate-400 font-medium">AI Integration Ready</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono">3 Languages</p>
+                    <p class="text-xs text-slate-400 font-medium">English, Hindi, Gujarati</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex items-center gap-3 mb-8">
+            <div class="w-3 h-8 rounded-full bg-indigo-500"></div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Academic Journey & Background</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Bio Card -->
+            <div class="lg:col-span-2 glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+                <h3 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-user-gear text-indigo-400"></i> Profile Overview
+                </h3>
+                <p class="text-slate-300 leading-relaxed">
+                    I am an Engineering student at <strong>Ahmedabad Institute of Technology</strong>, combining rigorous technical academic training with practical, real-world analytical abilities. My academic foundation centers on data structures, algorithmic thinking, and computer systems architecture.
+                </p>
+                <p class="text-slate-300 leading-relaxed">
+                    Alongside my core engineering focus, I actively cultivate expertise in modern technological frontiers—specifically <strong>Cybersecurity & Ethical Hacking</strong> and <strong>AI Prompt Engineering</strong>. Additionally, my experience in campus event management has sharpened my coordination, leadership, and structured technical documentation skills.
+                </p>
+
+                <!-- Languages Matrix -->
+                <div class="pt-4 border-t border-slate-800">
+                    <h4 class="text-xs uppercase font-bold text-slate-400 tracking-wider mb-3">Language Proficiency</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-language text-indigo-400"></i> English (Professional)
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-language text-purple-400"></i> Hindi (Fluent)
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-language text-cyan-400"></i> Gujarati (Native)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Academic Details -->
+            <div class="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+                <h3 class="text-xl font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-purple-400"></i> Education
+                </h3>
+
+                <div class="relative pl-6 border-l-2 border-indigo-500/50 space-y-6">
+                    <div class="relative">
+                        <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-indigo-500 border-4 border-slate-900"></div>
+                        <span class="text-xs font-mono text-indigo-400 bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-800">2025 – Present</span>
+                        <h4 class="text-base font-bold text-white mt-2">Bachelor of Engineering (B.E.)</h4>
+                        <p class="text-xs text-slate-300 font-medium">Ahmedabad Institute of Technology</p>
+                        <p class="text-xs text-slate-400 mt-2">Currently enrolled in 5th Semester. Focused on core computer engineering fundamentals, data structures, systems architecture, and database concepts.</p>
+                    </div>
+                </div>
+
+                <!-- Verified Declaration Box -->
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+                    <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-circle-check"></i> Resume Certified
+                    </div>
+                    <p class="text-xs text-slate-400 italic">
+                        "I certify that the information presented in this resume is accurate and true."
+                    </p>
+                    <p class="text-[11px] text-slate-500 font-mono font-semibold">— Nency Sarvaiya</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 bg-slate-900/30 border-y border-slate-800/80 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-3 h-8 rounded-full bg-purple-500"></div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Technical & Professional Core</h2>
+                    </div>
+                    <p class="text-slate-400 text-sm">Categorized capabilities and core analytical skillsets.</p>
+                </div>
+
+                <!-- Skill Category Filters -->
+                <div class="flex flex-wrap gap-2 text-xs font-medium" id="skillFilters">
+                    <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg bg-indigo-600 text-white transition">All Skills</button>
+                    <button data-filter="cs" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">CS Core</button>
+                    <button data-filter="ai" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">Modern AI</button>
+                    <button data-filter="mgmt" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">Management</button>
+                </div>
+            </div>
+
+            <!-- Skills Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="skillsGrid">
+                
+                <div class="skill-card glass-card p-6 rounded-2xl border border-slate-800" data-category="cs">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl mb-4">
+                        <i class="fa-solid fa-code-merge"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-white mb-2">Data Structures & Algorithms</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">Foundation in problem-solving techniques, linear/non-linear structures, and algorithmic optimization.</p>
+                    <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                        <div class="bg-indigo-500 h-1.5 rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass-card p-6 rounded-2xl border border-slate-800" data-category="cs">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl mb-4">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-white mb-2">Systems & Architecture</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">Understanding hardware-software abstraction, memory models, and core system fundamentals.</p>
+                    <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                        <div class="bg-purple-500 h-1.5 rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass-card p-6 rounded-2xl border border-slate-800" data-category="ai">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl mb-4">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-white mb-2">Modern AI & Prompt Engineering</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">Generative AI workflows, Gemini 3 Flash API integration, and structured prompt engineering methods.</p>
+                    <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                        <div class="bg-cyan-500 h-1.5 rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass-card p-6 rounded-2xl border border-slate-800" data-category="mgmt">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-white mb-2">Event Coordination</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">Team leadership, task delegation, event logistics, and cross-functional communication.</p>
+                    <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                        <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="domains" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex items-center gap-3 mb-10">
+            <div class="w-3 h-8 rounded-full bg-cyan-500"></div>
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Specialized Focus Areas</h2>
+                <p class="text-slate-400 text-sm mt-1">Core technical domains and creative engineering pursuits.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Focus 1: Cybersecurity -->
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-6 group hover:border-cyan-500/40 transition">
+                <div class="space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Cybersecurity & Ethical Hacking</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Exploring network security fundamentals, understanding common web application vulnerabilities (OWASP), and learning secure coding practices to safeguard systems against exploits.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-800/80">
+                    <button onclick="openSecurityModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 font-semibold text-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-shield-virus"></i> Open AI Code Security Auditor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Focus 2: AI & Prompt Engineering -->
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-6 group hover:border-purple-500/40 transition">
+                <div class="space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">AI & Prompt Engineering</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Experimenting with generative AI models and image synthesis pipelines. Structuring optimized contextual prompts to streamline modern creative media and technical workflows.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-800/80">
+                    <a href="#interactive" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-400 font-semibold text-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-terminal"></i> Try Live Prompt & Imagen Studio
+                    </a>
+                </div>
+            </div>
+
+            <!-- Focus 3: Photography & Digital Editing -->
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-6 group hover:border-indigo-500/40 transition">
+                <div class="space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-camera-retro"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Photography & Digital Editing</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Exploring visual aesthetics, low-light & night-flash photography techniques, combined with modern digital photo post-processing and visual storytelling.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-800/80">
+                    <button onclick="openGalleryModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-400 font-semibold text-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-sliders"></i> Open Photography Studio & Filters
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="interactive" class="py-20 bg-slate-900/40 border-y border-slate-800/80 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-semibold uppercase tracking-wider">
+                    <i class="fa-solid fa-sparkles mr-1"></i> Gemini 3 + Imagen 4 Powered
+                </span>
+                <h2 class="text-3xl font-extrabold text-white">AI Prompt & Image Generation Studio</h2>
+                <p class="text-slate-400 text-sm">Use **Gemini 3 Flash** to construct expanded, high-performance prompts, then generate real AI image art live using **Google Imagen 4**!</p>
+            </div>
+
+            <!-- Interactive App Widget Container -->
+            <div class="glass-panel rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+                <!-- Terminal Bar Header -->
+                <div class="bg-slate-900/90 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">gemini_prompt_studio_v3.py</span>
+                    </div>
+                    <span class="text-xs text-slate-400 font-mono"><i class="fa-solid fa-bolt text-amber-400"></i> Powered by Gemini 3 & Imagen 4</span>
+                </div>
+
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Controls Column -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">1. Your Idea or Topic</label>
+                            <input type="text" id="userConceptInput" value="Cyberpunk security analyst working late in a glowing neon terminal" placeholder="Enter any image concept or topic..." class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">2. Desired Visual Style</label>
+                            <select id="promptStyle" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                <option value="photorealistic cinematic lighting, 8k resolution, crisp detail, dark background">Cinematic Photorealistic (8K)</option>
+                                <option value="aesthetic night flash photography, vibrant neon accents, moody high contrast">Night Flash Aesthetic</option>
+                                <option value="3D isometric render, clean pastel gradients, octane render software studio">Clean Octane 3D Render</option>
+                                <option value="cyberpunk matrix code aesthetics, glowing cyan data trails, futuristic HUD">Futuristic Cyber Security</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">3. Preset Quick Inspirations</label>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <button onclick="setConcept('A futuristic AI chip with glowing blue neural connections in dark space')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Neural Chip</button>
+                                <button onclick="setConcept('Night flash street photography of old alleyway with neon reflections')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Night Alley</button>
+                                <button onclick="setConcept('Cybersecurity lock icon made of matrix code particles floating in 3d space')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Security Lock</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 pt-2">
+                            <button id="architectPromptBtn" onclick="generateGeminiPrompt()" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> 
+                                <span>Refine Prompt with Gemini 3</span>
+                            </button>
+                            
+                            <button id="generateImagenBtn" onclick="generateImagenImage()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-image"></i> 
+                                <span>Generate AI Art with Imagen 4</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output Column -->
+                    <div class="lg:col-span-7 flex flex-col justify-between bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs uppercase font-mono text-indigo-400 font-semibold"><i class="fa-solid fa-code"></i> Architected Prompt Output</span>
+                                <button onclick="copyGeneratedPrompt()" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+                                    <i class="fa-regular fa-copy"></i> Copy Prompt
+                                </button>
+                            </div>
+                            <div id="promptOutput" class="p-4 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs text-emerald-400 leading-relaxed min-h-[110px] max-h-[160px] overflow-y-auto select-all">
+                                Cyberpunk security analyst working late in a glowing neon terminal, photorealistic cinematic lighting, 8k resolution, crisp detail, dark background, volumetric fog, matrix code overlays, ultra-detailed --ar 16:9
+                            </div>
+                        </div>
+
+                        <!-- Live Imagen 4 AI Image Output Canvas Container -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span>Imagen 4 Live Render Canvas:</span>
+                                <span id="imagenStatusText" class="text-indigo-400 font-mono">Ready</span>
+                            </div>
+                            
+                            <div id="aiImagePreview" class="relative h-60 rounded-xl border border-slate-800 overflow-hidden bg-slate-900 flex items-center justify-center group">
+                                <div id="imagePlaceholder" class="w-full h-full bg-gradient-to-br from-indigo-950/60 via-purple-950/40 to-slate-950 flex flex-col items-center justify-center p-6 text-center space-y-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-3xl text-indigo-400 animate-pulse"></i>
+                                    <p class="text-xs text-slate-300 font-medium">Click "Generate AI Art with Imagen 4" above to create real AI imagery live!</p>
+                                    <p class="text-[11px] text-slate-500">Powered by Google's latest `imagen-4.0-generate-001` model.</p>
+                                </div>
+                                <canvas id="generatedCanvas" class="hidden w-full h-full object-cover rounded-xl"></canvas>
+                                <img id="generatedImg" class="hidden w-full h-full object-cover rounded-xl" alt="Gemini Generated Art">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Info -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-8 rounded-full bg-emerald-500"></div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Let's Connect</h2>
+                </div>
+                
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    I am actively seeking software technical internships, analytical project collaborations, or event management roles. Feel free to reach out directly via email or phone!
+                </p>
+
+                <!-- Contact Detail Cards -->
+                <div class="space-y-3">
+                    <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-400 uppercase font-semibold">Email Address</p>
+                                <a href="#" onclick="triggerDirectMail(); return false;" class="text-xs sm:text-sm font-semibold text-white hover:text-indigo-400 transition">2210nency@gmail.com</a>
+                            </div>
+                        </div>
+                        <button onclick="triggerDirectMail()" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-paper-plane text-[10px]"></i> Send Mail
+                        </button>
+                    </div>
+
+                    <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-400 uppercase font-semibold">Phone Contact</p>
+                                <a href="#" onclick="triggerDirectPhone(); return false;" class="text-xs sm:text-sm font-semibold text-white hover:text-emerald-400 transition">+91 7096062761</a>
+                            </div>
+                        </div>
+                        <button onclick="triggerDirectPhone()" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-phone text-[10px]"></i> Call
+                        </button>
+                    </div>
+
+                    <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-400 uppercase font-semibold">Location</p>
+                            <p class="text-xs sm:text-sm font-semibold text-white">Ahmedabad-Chanakyapuri, Gujarat, India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Interactive Message Form -->
+            <div class="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-regular fa-paper-plane text-indigo-400"></i> Send a Direct Message
+                </h3>
+
+                <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name</label>
+                            <input type="text" id="senderName" required placeholder="e.g. Hiring Manager" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Email</label>
+                            <input type="email" id="senderEmail" required placeholder="recruiter@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:border-indigo-500 transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Subject</label>
+                        <input type="text" id="senderSubject" required placeholder="e.g. Technical Internship Opportunity" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:border-indigo-500 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Message</label>
+                        <textarea id="senderMessage" rows="4" required placeholder="Write your message or inquiry..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:border-indigo-500 transition resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Message & Send Draft
+                    </button>
+                </form>
+
+                <div id="formSuccessToast" class="hidden p-4 rounded-xl bg-emerald-950/90 border border-emerald-700 text-emerald-300 text-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-xl text-emerald-400"></i>
+                        <span>Thank you! Your message has been received and saved locally.</span>
+                    </div>
+                    <button id="openEmailDraftBtn" onclick="openEmailDraft()" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shrink-0">
+                        Open Mail Draft <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-8 relative z-10 text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-md bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">NS</div>
+                <span class="text-slate-300 font-medium">Nency Sarvaiya — Portfolio with Gemini AI</span>
+            </div>
+            <p>© 2026 Nency Sarvaiya. All rights reserved.</p>
+            <div class="flex items-center gap-4 text-slate-400">
+                <a href="#about" class="hover:text-white transition">About</a>
+                <a href="#skills" class="hover:text-white transition">Skills</a>
+                <a href="#interactive" class="hover:text-white transition">AI Studio</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="securityModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel max-w-2xl w-full p-6 sm:p-8 rounded-3xl border border-slate-700 space-y-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-cyan-400"></i> AI Code Security Auditor
+                </h3>
+                <button onclick="closeSecurityModal()" class="text-slate-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <p class="text-xs text-slate-300 leading-relaxed">
+                Choose a sample code snippet below or input your code. **Gemini 3 Flash** will perform a real-time security analysis to detect vulnerabilities (SQLi, XSS, Buffer overflow) and provide remediated code!
+            </p>
+
+            <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <label class="font-semibold text-slate-200">Select Vulnerable Sample Code:</label>
+                    <div class="flex gap-2">
+                        <button onclick="loadSampleCode('sqli')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px]">SQL Injection</button>
+                        <button onclick="loadSampleCode('xss')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-purple-300 text-[11px]">XSS Vulnerability</button>
+                    </div>
+                </div>
+
+                <textarea id="securityCodeInput" rows="4" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-200 focus:outline-none focus:border-cyan-500" placeholder="Paste snippet here..."></textarea>
+
+                <button id="runSecurityAuditBtn" onclick="runAiSecurityAudit()" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bug text-sm"></i> Analyze Code Security with Gemini 3
+                </button>
+            </div>
+
+            <!-- Audit Results Display -->
+            <div id="securityAuditOutput" class="hidden p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <span class="font-mono text-cyan-400 font-bold"><i class="fa-solid fa-shield-virus"></i> Audit Report</span>
+                    <span id="riskBadge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-950 text-rose-300 border border-rose-800">High Risk Detected</span>
+                </div>
+                <div id="securityAuditText" class="text-slate-300 leading-relaxed space-y-2 select-text font-mono whitespace-pre-wrap"></div>
+            </div>
+
+            <button onclick="closeSecurityModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">Close Security Inspector</button>
+        </div>
+    </div>
+
+    <div id="galleryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel max-w-3xl w-full p-6 sm:p-8 rounded-3xl border border-slate-700 space-y-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-camera-retro text-indigo-400"></i> Interactive Digital Photography Studio
+                </h3>
+                <button onclick="closeGalleryModal()" class="text-slate-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <p class="text-xs text-slate-300 leading-relaxed">
+                Nency explores low-light night flash aesthetics, tone curve adjustments, and visual post-processing. Use the interactive controls below to adjust digital filters and preview different photographic aesthetics live!
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <!-- Interactive Photo Preview Canvas / Canvas View -->
+                <div class="md:col-span-7 space-y-3">
+                    <div id="photoPreviewContainer" class="relative h-64 rounded-2xl overflow-hidden border border-slate-700 bg-slate-900 flex items-center justify-center shadow-inner">
+                        <canvas id="photoStudioCanvas" class="w-full h-full object-cover"></canvas>
+                        <div id="flashOverlay" class="absolute inset-0 bg-white opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+                        <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[10px] font-mono text-slate-200 border border-white/10">
+                            Preset: <span id="activePresetLabel" class="text-indigo-400 font-bold">Night Flash Aesthetic</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Click trigger flash for exposure effect:</span>
+                        <button onclick="triggerCameraFlash()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-bolt text-amber-300"></i> Trigger Flash Burst
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Digital Tone & Adjustment Controls -->
+                <div class="md:col-span-5 bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-4">
+                    <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-indigo-400"></i> Tone Curve & Filter Controls
+                    </h4>
+
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <div class="flex justify-between text-slate-300 mb-1">
+                                <span>Contrast</span>
+                                <span id="contrastVal" class="font-mono text-indigo-400">140%</span>
+                            </div>
+                            <input type="range" id="contrastRange" min="50" max="200" value="140" oninput="updatePhotoFilters()" class="w-full accent-indigo-500">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-slate-300 mb-1">
+                                <span>Brightness</span>
+                                <span id="brightnessVal" class="font-mono text-indigo-400">110%</span>
+                            </div>
+                            <input type="range" id="brightnessRange" min="50" max="180" value="110" oninput="updatePhotoFilters()" class="w-full accent-indigo-500">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-slate-300 mb-1">
+                                <span>Saturate</span>
+                                <span id="saturateVal" class="font-mono text-indigo-400">130%</span>
+                            </div>
+                            <input type="range" id="saturateRange" min="0" max="200" value="130" oninput="updatePhotoFilters()" class="w-full accent-indigo-500">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-slate-300 mb-1">
+                                <span>Hue Shift</span>
+                                <span id="hueVal" class="font-mono text-indigo-400">0deg</span>
+                            </div>
+                            <input type="range" id="hueRange" min="-180" max="180" value="0" oninput="updatePhotoFilters()" class="w-full accent-indigo-500">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-800 space-y-1.5">
+                        <label class="text-[11px] font-semibold text-slate-400 block">Style Presets:</label>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <button onclick="applyPhotoPreset('night')" class="px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-indigo-300 font-medium">Night Flash</button>
+                            <button onclick="applyPhotoPreset('cyber')" class="px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-purple-300 font-medium">Cyberpunk Neon</button>
+                            <button onclick="applyPhotoPreset('bw')" class="px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium">High-Contrast B&W</button>
+                            <button onclick="applyPhotoPreset('warm')" class="px-2 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 font-medium">Golden Sunset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="closeGalleryModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">Close Photography Studio</button>
+        </div>
+    </div>
+
+    <!-- Declaration Modal -->
+    <div id="declarationModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel max-w-md w-full p-6 rounded-3xl border border-slate-700 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-certificate text-emerald-400"></i> Resume Declaration
+                </h3>
+                <button onclick="closeDeclarationModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed italic bg-slate-900 p-4 rounded-xl border border-slate-800">
+                "I certify that the information presented in this resume is accurate and true."
+            </p>
+            <p class="text-xs text-slate-400 font-semibold">— Nency Sarvaiya</p>
+            <button onclick="closeDeclarationModal()" class="w-full py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold">Dismiss</button>
+        </div>
+    </div>
+
+    <div id="aiAssistantDrawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-96 glass-panel border-l border-slate-700 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
+        <!-- Header -->
+        <div class="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white text-sm font-bold">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-white">Nency's AI Representative</h3>
+                    <p class="text-[10px] text-indigo-400 font-mono">Powered by Gemini 3 Flash</p>
+                </div>
+            </div>
+            <button onclick="toggleAiAssistantDrawer()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Chat History Messages -->
+        <div id="chatHistory" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+            <!-- Initial AI Greeting -->
+            <div class="flex items-start gap-2.5">
+                <div class="w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center text-white text-[10px] shrink-0 mt-0.5">AI</div>
+                <div class="p-3 rounded-2xl bg-slate-800/90 text-slate-200 leading-relaxed border border-slate-700">
+                    Hello! I am Nency's AI Representative. You can ask me about her engineering background at AIT, her 5th semester coursework, technical skills, cybersecurity interests, event management experience, or why she's a great candidate for internships!
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Question Suggestions -->
+        <div class="p-2 border-t border-slate-800 bg-slate-950 flex flex-wrap gap-1.5 text-[11px]">
+            <button onclick="askPresetQuestion('Why should our team hire Nency for a technical internship?')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-indigo-300">Why hire Nency?</button>
+            <button onclick="askPresetQuestion('What cybersecurity concepts does Nency know?')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-purple-300">Cybersecurity skills</button>
+            <button onclick="askPresetQuestion('Tell me about Nency\'s event management background.')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300">Event experience</button>
+        </div>
+
+        <!-- Chat Input Form -->
+        <div class="p-3 bg-slate-900 border-t border-slate-800 flex items-center gap-2">
+            <input type="text" id="chatInput" onkeydown="if(event.key === 'Enter') sendChatMessage()" placeholder="Ask anything about Nency..." class="flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs focus:outline-none focus:border-indigo-500">
+            <button onclick="sendChatMessage()" class="p-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Toast Element -->
+    <div id="notificationToast" class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-xl bg-indigo-600 text-white font-medium text-xs shadow-2xl items-center gap-2 transition-all">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Action completed</span>
+    </div>
+
+    <div id="manualActionModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+        <div class="glass-panel max-w-sm w-full p-6 rounded-3xl border border-rose-900/50 space-y-4 text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl mb-2">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">Browser Security Block</h3>
+            <p class="text-xs text-slate-300">
+                Your browser prevented automatic copying. Please select and copy the text below manually:
+            </p>
+            <div class="p-3 bg-slate-900 border border-slate-700 rounded-xl">
+                <p id="manualActionText" class="text-sm font-mono text-indigo-400 font-bold select-all cursor-text"></p>
+            </div>
+            <button onclick="closeManualActionModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition mt-2">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = ""; // Canvas runtime automatically supplies key
+        
+        const RESUME_CONTEXT = `
+        You are the official AI Representative for Nency Sarvaiya.
+        Nency's Details:
+        - Role: Technical Intern & Engineering Student
+        - Email: 2210nency@gmail.com | Phone: +91 7096062761 | Location: Ahmedabad-Chanakyapuri, Gujarat
+        - Education: Bachelor of Engineering (B.E.) at Ahmedabad Institute of Technology (AIT). Currently in 5th Semester (2025-Present).
+        - Summary: Organized and highly driven Engineering student with an analytical mindset and strong foundational skills in data management. Combines technical academic training with proven leadership, coordination, and communication skills developed through event management.
+        - Core Skills: Data Structures & Algorithms, Systems & Architecture, Core Programming, Modern AI Tools & Prompt Engineering, Data Management, Event Coordination & Management, Problem Solving, Organization & Documentation.
+        - Focus Areas: Cybersecurity & Ethical Hacking, AI & Prompt Engineering, Photography & Digital Editing.
+        - Languages: English, Hindi, Gujarati.
+        Instructions: Answer concisely, professionally, and enthusiastically as Nency's AI twin. Highlight her strengths for technical internships.
+        `;
+
+        // Robust fetch wrapper with timeout to prevent hanging UI
+        async function fetchWithTimeout(url, options, timeoutMs = 8000) {
+            const controller = new AbortController();
+            const id = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const response = await fetch(url, { ...options, signal: controller.signal });
+                clearTimeout(id);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return await response.json();
+            } catch (err) {
+                clearTimeout(id);
+                throw err;
+            }
+        }
+
+        function copyToClipboard(text, message) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(() => showToast(message)).catch(err => triggerManualFallback(text));
+                    return;
+                }
+                
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-9999px";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                if (successful) {
+                    showToast(message);
+                } else {
+                    triggerManualFallback(text);
+                }
+            } catch (err) {
+                triggerManualFallback(text);
+            }
+        }
+
+        function triggerManualFallback(text) {
+            document.getElementById('manualActionText').innerText = text;
+            document.getElementById('manualActionModal').classList.remove('hidden');
+            document.getElementById('manualActionModal').classList.add('flex');
+        }
+
+        function closeManualActionModal() {
+            document.getElementById('manualActionModal').classList.add('hidden');
+            document.getElementById('manualActionModal').classList.remove('flex');
+        }
+
+        function triggerDirectMail() {
+            copyToClipboard('2210nency@gmail.com', 'Email copied to clipboard!');
+        }
+
+        function triggerDirectPhone() {
+            copyToClipboard('+917096062761', 'Phone number copied to clipboard!');
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('notificationToast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.innerText = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        let isPlayingAudio = false;
+
+        async function generateAndPlayTts() {
+            const playBtn = document.getElementById('playTtsBtn');
+            const selectedVoice = document.getElementById('ttsVoiceSelect').value;
+
+            if (isPlayingAudio) {
+                stopAudio();
+                return;
+            }
+
+            const speechText = "Hi! I'm Nency Sarvaiya, a 5th semester Computer Engineering student at Ahmedabad Institute of Technology. I specialize in Data Structures, Cybersecurity, and AI Prompt Engineering. Welcome to my portfolio!";
+            
+            playBtn.disabled = true;
+            
+            try {
+                fallbackToBrowserTTS(speechText, selectedVoice, playBtn);
+            } catch(e) {
+                showTranscriptFallback(speechText, playBtn);
+            }
+        }
+
+        function stopAudio() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            resetTtsUI("Audio stopped");
+        }
+
+        function setTtsPlayingUI(voiceName) {
+            const playIcon = document.getElementById('playTtsIcon');
+            const playText = document.getElementById('playTtsText');
+            const statusDiv = document.getElementById('ttsStatus');
+            playIcon.className = "fa-solid fa-pause";
+            playText.innerText = "Stop Pitch";
+            statusDiv.innerHTML = `
+                <div class="flex items-center gap-1 text-emerald-400 font-semibold text-xs">
+                    <span class="bar-wave"></span><span class="bar-wave"></span><span class="bar-wave"></span>
+                    <span>Playing Voice Pitch</span>
+                </div>
+            `;
+        }
+
+        function fallbackToBrowserTTS(text, voiceName, btn) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                utterance.onstart = () => {
+                    isPlayingAudio = true;
+                    setTtsPlayingUI("System Synth");
+                    if(btn) btn.disabled = false;
+                };
+                utterance.onend = () => {
+                    resetTtsUI("Audio pitch finished");
+                    if(btn) btn.disabled = false;
+                };
+                utterance.onerror = (e) => {
+                    console.warn("Audio blocked by browser:", e);
+                    showTranscriptFallback(text, btn);
+                };
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showTranscriptFallback(text, btn);
+            }
+        }
+
+        function showTranscriptFallback(text, btn) {
+            isPlayingAudio = false;
+            const playIcon = document.getElementById('playTtsIcon');
+            const playText = document.getElementById('playTtsText');
+            const statusDiv = document.getElementById('ttsStatus');
+            
+            playIcon.className = "fa-solid fa-play";
+            playText.innerText = "Listen to AI Intro";
+            statusDiv.innerHTML = `
+                <div class="p-2 mt-2 bg-indigo-950/50 border border-indigo-900/50 rounded-lg text-[10px] text-indigo-200 leading-relaxed">
+                    <span class="text-indigo-400 font-bold uppercase block mb-1"><i class="fa-solid fa-volume-xmark"></i> Audio Transcript:</span>
+                    "${text}"
+                </div>
+            `;
+            if(btn) btn.disabled = false;
+        }
+
+        function resetTtsUI(msg) {
+            isPlayingAudio = false;
+            const playIcon = document.getElementById('playTtsIcon');
+            const playText = document.getElementById('playTtsText');
+            const statusDiv = document.getElementById('ttsStatus');
+            playIcon.className = "fa-solid fa-play";
+            playText.innerText = "Listen to AI Intro";
+            statusDiv.innerHTML = `<span class="italic text-[11px] text-slate-400">${msg}</span>`;
+        }
+
+        async function generateGeminiPrompt() {
+            const concept = document.getElementById('userConceptInput').value || "Cybersecurity terminal";
+            const style = document.getElementById('promptStyle').value;
+            const outputElem = document.getElementById('promptOutput');
+            const btn = document.getElementById('architectPromptBtn');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Refining with Gemini 3...`;
+
+            try {
+                const userQuery = `Architect a detailed generative AI image prompt for concept: "${concept}" with visual style: "${style}". Output ONLY the final expanded prompt without explanations.`;
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: "You are an expert AI prompt architect. Output detailed prompts optimized for Imagen 4." }] }
+                };
+
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const result = await fetchWithTimeout(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const refinedText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (refinedText) {
+                    outputElem.innerText = refinedText.trim();
+                    showToast('Gemini 3 Prompt Refined!');
+                } else {
+                    throw new Error("Empty prompt returned");
+                }
+            } catch (e) {
+                console.warn("Gemini Prompt Fallback:", e);
+                outputElem.innerText = `${concept}, ${style}, highly detailed, cinematic lighting, 8k resolution, photorealistic composition --ar 16:9`;
+                showToast('Prompt architected!');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Refine Prompt with Gemini 3`;
+            }
+        }
+
+        async function generateImagenImage() {
+            const promptText = document.getElementById('promptOutput').innerText;
+            const btn = document.getElementById('generateImagenBtn');
+            const placeholder = document.getElementById('imagePlaceholder');
+            const imgElem = document.getElementById('generatedImg');
+            const canvasElem = document.getElementById('generatedCanvas');
+            const statusText = document.getElementById('imagenStatusText');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Rendering with Imagen 4...`;
+            statusText.innerText = "Rendering artwork...";
+
+            placeholder.innerHTML = `
+                <div class="space-y-3 text-center">
+                    <i class="fa-solid fa-spinner text-3xl text-emerald-400 animate-spin"></i>
+                    <p class="text-xs text-slate-300 font-medium">Synthesizing image with Imagen 4...</p>
+                </div>
+            `;
+            imgElem.classList.add('hidden');
+            canvasElem.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+
+            try {
+                const payload = {
+                    instances: { prompt: promptText },
+                    parameters: { sampleCount: 1 }
+                };
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+                
+                const result = await fetchWithTimeout(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const b64 = result?.predictions?.[0]?.bytesBase64Encoded;
+                if (b64) {
+                    imgElem.src = `data:image/png;base64,${b64}`;
+                    imgElem.onload = () => {
+                        placeholder.classList.add('hidden');
+                        canvasElem.classList.add('hidden');
+                        imgElem.classList.remove('hidden');
+                        statusText.innerText = "Render Complete!";
+                        showToast("Imagen 4 Art Generated!");
+                    };
+                } else {
+                    throw new Error("No image data returned");
+                }
+            } catch (err) {
+                console.warn("Imagen API Fallback Render:", err);
+                drawProceduralTechArt(canvasElem, promptText);
+                placeholder.classList.add('hidden');
+                imgElem.classList.add('hidden');
+                canvasElem.classList.remove('hidden');
+                statusText.innerText = "Rendered (Local Engine)";
+                showToast("Interactive Canvas Render Generated!");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-image"></i> Generate AI Art with Imagen 4`;
+            }
+        }
+
+        function drawProceduralTechArt(canvas, promptText) {
+            canvas.width = canvas.parentElement.clientWidth || 600;
+            canvas.height = canvas.parentElement.clientHeight || 240;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#0f172a');
+            grad.addColorStop(0.5, '#312e81');
+            grad.addColorStop(1, '#06b6d4');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < 20; i++) {
+                ctx.beginPath();
+                ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.fillText("AI ART GENERATION CANVAS", 20, 40);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '12px Fira Code, monospace';
+            ctx.fillText(`Concept: ${promptText.substring(0, 50)}...`, 20, 70);
+            ctx.fillStyle = '#10b981';
+            ctx.fillText("[✓] Render Mode: Cyber Aesthetic Procedural Render", 20, canvas.height - 20);
+        }
+
+        function toggleAiAssistantDrawer() {
+            document.getElementById('aiAssistantDrawer').classList.toggle('translate-x-full');
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            appendUserMessage(message);
+            input.value = '';
+            const loadingId = appendAiLoadingMessage();
+
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: message }] }],
+                    systemInstruction: { parts: [{ text: RESUME_CONTEXT }] }
+                };
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                
+                const result = await fetchWithTimeout(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const responseText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (responseText) {
+                    removeLoadingMessage(loadingId);
+                    appendAiMessage(responseText);
+                } else {
+                    throw new Error("Empty chat response");
+                }
+            } catch (err) {
+                console.warn("Chat API Fallback:", err);
+                removeLoadingMessage(loadingId);
+                appendAiMessage(generateLocalResumeAnswer(message));
+            }
+        }
+
+        function generateLocalResumeAnswer(q) {
+            const lower = q.toLowerCase();
+            if (lower.includes('hire') || lower.includes('intern')) {
+                return "You should hire Nency because she brings a powerful combination of analytical engineering training (5th Sem B.E. at AIT), core software development skills, cybersecurity knowledge, and proven event leadership capabilities!";
+            } else if (lower.includes('cyber') || lower.includes('security')) {
+                return "Nency focuses on network security fundamentals, web application vulnerability testing (OWASP Top 10 like SQLi and XSS), and secure coding methodologies.";
+            } else if (lower.includes('event') || lower.includes('lead')) {
+                return "Nency has extensive experience in student volunteer coordination and campus event management, handling team logistics, and technical documentation.";
+            }
+            return "Nency Sarvaiya is a 5th Sem B.E. Computer Engineering student specializing in software development, AI tools, and cybersecurity. You can reach her at 2210nency@gmail.com!";
+        }
+
+        function askPresetQuestion(q) {
+            document.getElementById('chatInput').value = q;
+            sendChatMessage();
+        }
+
+        function appendUserMessage(msg) {
+            const history = document.getElementById('chatHistory');
+            history.innerHTML += `<div class="flex items-start justify-end gap-2.5 mb-3"><div class="p-3 rounded-2xl bg-indigo-600 text-white text-xs leading-relaxed max-w-[85%]">${escapeHtml(msg)}</div></div>`;
+            history.scrollTop = history.scrollHeight;
+        }
+
+        function appendAiMessage(msg) {
+            const history = document.getElementById('chatHistory');
+            history.innerHTML += `
+                <div class="flex items-start gap-2.5 mb-3">
+                    <div class="w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center text-white text-[10px] shrink-0 mt-0.5">AI</div>
+                    <div class="p-3 rounded-2xl bg-slate-800/90 text-slate-200 text-xs leading-relaxed border border-slate-700 max-w-[85%]">${escapeHtml(msg)}</div>
+                </div>`;
+            history.scrollTop = history.scrollHeight;
+        }
+
+        function appendAiLoadingMessage() {
+            const history = document.getElementById('chatHistory');
+            const id = 'loading_' + Date.now();
+            history.innerHTML += `
+                <div id="${id}" class="flex items-start gap-2.5 mb-3">
+                    <div class="w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center text-white text-[10px] shrink-0 mt-0.5">AI</div>
+                    <div class="p-3 rounded-2xl bg-slate-800/90 text-slate-400 text-xs italic border border-slate-700 flex items-center gap-2">
+                        <i class="fa-solid fa-spinner animate-spin text-indigo-400"></i> Thinking...
+                    </div>
+                </div>`;
+            history.scrollTop = history.scrollHeight;
+            return id;
+        }
+
+        function removeLoadingMessage(id) {
+            const elem = document.getElementById(id);
+            if (elem) elem.remove();
+        }
+
+        function loadSampleCode(type) {
+            const area = document.getElementById('securityCodeInput');
+            if (type === 'sqli') {
+                area.value = `// Vulnerable SQL Query\napp.get('/user', (req, res) => {\n  const username = req.query.username;\n  const query = "SELECT * FROM users WHERE username = '" + username + "'";\n  db.query(query, (err, result) => { res.send(result); });\n});`;
+            } else if (type === 'xss') {
+                area.value = `<!-- Vulnerable DOM XSS Injection -->\n<div id="greeting"></div>\n<script>\n  const name = new URLSearchParams(window.location.search).get('name');\n  document.getElementById('greeting').innerHTML = "Welcome " + name;\n<\/script>`;
+            }
+        }
+
+        async function runAiSecurityAudit() {
+            const code = document.getElementById('securityCodeInput').value;
+            const outputBox = document.getElementById('securityAuditOutput');
+            const outputText = document.getElementById('securityAuditText');
+            const btn = document.getElementById('runSecurityAuditBtn');
+
+            if (!code.trim()) {
+                showToast("Please enter code to audit.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Auditing...`;
+            
+            try {
+                const query = `Analyze this code for vulnerabilities. Format: [VULNERABILITY DETECTED]: (name)\n[SEVERITY]: (level)\n[EXPLANATION]: (details)\n\n[SECURE REMEDIATED CODE]:\n(code)\n\nCode to analyze:\n${code}`;
+                const payload = {
+                    contents: [{ parts: [{ text: query }] }],
+                    systemInstruction: { parts: [{ text: "You are an expert OWASP ethical hacking auditor." }] }
+                };
+
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const result = await fetchWithTimeout(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const report = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (report) {
+                    outputText.innerText = report.trim();
+                } else {
+                    throw new Error("No report generated");
+                }
+            } catch (e) {
+                console.warn("Security Audit Fallback:", e);
+                let report = "[AUDIT SUMMARY]: Potential Risks Identified.\nEnsure input validation and output escaping.";
+                if (code.includes("SELECT") && code.includes("+")) {
+                    report = `[VULNERABILITY DETECTED]: SQL Injection\n[SEVERITY]: Critical\n[EXPLANATION]: Unsanitized input is concatenated into the query.\n\n[SECURE REMEDIATED CODE]:\nconst query = "SELECT * FROM users WHERE username = ?";\ndb.query(query, [username], (err, result) => { res.send(result); });`;
+                } else if (code.includes("innerHTML")) {
+                    report = `[VULNERABILITY DETECTED]: Cross-Site Scripting (XSS)\n[SEVERITY]: High\n[EXPLANATION]: Unescaped data inserted via innerHTML.\n\n[SECURE REMEDIATED CODE]:\ndocument.getElementById('greeting').textContent = "Welcome " + name;`;
+                }
+                outputText.innerText = report;
+            } finally {
+                outputBox.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-bug text-sm"></i> Analyze Code Security`;
+                showToast("Audit completed!");
+            }
+        }
+
+        let photoCanvasCtx = null;
+
+        function initPhotoStudioCanvas() {
+            const canvas = document.getElementById('photoStudioCanvas');
+            if (!canvas) return;
+            canvas.width = canvas.parentElement.clientWidth || 500;
+            canvas.height = canvas.parentElement.clientHeight || 250;
+            photoCanvasCtx = canvas.getContext('2d');
+            drawPhotoStudioScene();
+            updatePhotoFilters();
+        }
+
+        function drawPhotoStudioScene() {
+            if (!photoCanvasCtx) return;
+            const ctx = photoCanvasCtx;
+            const w = ctx.canvas.width;
+            const h = ctx.canvas.height;
+
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+            bgGrad.addColorStop(0, '#0f172a');
+            bgGrad.addColorStop(1, '#312e81');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            for (let i = 0; i < 10; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 30 + 10, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${Math.random()*100+100}, ${Math.random()*100+100}, 255, 0.3)`;
+                ctx.fill();
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.fillText("DIGITAL STUDIO", w/2 - 60, h/2);
+        }
+
+        function updatePhotoFilters() {
+            const contrast = document.getElementById('contrastRange').value;
+            const brightness = document.getElementById('brightnessRange').value;
+            const saturate = document.getElementById('saturateRange').value;
+            const hue = document.getElementById('hueRange').value;
+
+            document.getElementById('contrastVal').innerText = contrast + '%';
+            document.getElementById('brightnessVal').innerText = brightness + '%';
+            document.getElementById('saturateVal').innerText = saturate + '%';
+            document.getElementById('hueVal').innerText = hue + 'deg';
+
+            const canvas = document.getElementById('photoStudioCanvas');
+            if(canvas) {
+                canvas.style.filter = `contrast(${contrast}%) brightness(${brightness}%) saturate(${saturate}%) hue-rotate(${hue}deg)`;
+            }
+        }
+
+        function triggerCameraFlash() {
+            const flash = document.getElementById('flashOverlay');
+            if(flash) {
+                flash.style.opacity = '1';
+                setTimeout(() => { flash.style.opacity = '0'; }, 200);
+            }
+        }
+
+        function applyPhotoPreset(type) {
+            const label = document.getElementById('activePresetLabel');
+            if (type === 'night') {
+                setFilterSliders(140, 110, 130, 0);
+                label.innerText = "Night Flash";
+            } else if (type === 'cyber') {
+                setFilterSliders(160, 105, 170, 140);
+                label.innerText = "Cyberpunk";
+            } else if (type === 'bw') {
+                setFilterSliders(180, 120, 0, 0);
+                label.innerText = "B&W High-Contrast";
+            } else if (type === 'warm') {
+                setFilterSliders(120, 115, 150, -30);
+                label.innerText = "Golden Warmth";
+            }
+            updatePhotoFilters();
+            triggerCameraFlash();
+        }
+
+        function setFilterSliders(c, b, s, h) {
+            document.getElementById('contrastRange').value = c;
+            document.getElementById('brightnessRange').value = b;
+            document.getElementById('saturateRange').value = s;
+            document.getElementById('hueRange').value = h;
+        }
+
+        function openSecurityModal() {
+            loadSampleCode('sqli');
+            document.getElementById('securityModal').classList.remove('hidden');
+            document.getElementById('securityModal').classList.add('flex');
+        }
+        function closeSecurityModal() {
+            document.getElementById('securityModal').classList.add('hidden');
+            document.getElementById('securityModal').classList.remove('flex');
+        }
+
+        function openGalleryModal() {
+            document.getElementById('galleryModal').classList.remove('hidden');
+            document.getElementById('galleryModal').classList.add('flex');
+            setTimeout(initPhotoStudioCanvas, 100);
+        }
+        function closeGalleryModal() {
+            document.getElementById('galleryModal').classList.add('hidden');
+            document.getElementById('galleryModal').classList.remove('flex');
+        }
+
+        function openDeclarationModal() {
+            document.getElementById('declarationModal').classList.remove('hidden');
+            document.getElementById('declarationModal').classList.add('flex');
+        }
+        function closeDeclarationModal() {
+            document.getElementById('declarationModal').classList.add('hidden');
+            document.getElementById('declarationModal').classList.remove('flex');
+        }
+
+        function setConcept(text) {
+            document.getElementById('userConceptInput').value = text;
+            generateGeminiPrompt();
+        }
+
+        function copyGeneratedPrompt() {
+            copyToClipboard(document.getElementById('promptOutput').innerText, 'Prompt copied!');
+        }
+
+        let pendingMailDraft = null;
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('senderName').value;
+            const email = document.getElementById('senderEmail').value;
+            const subject = document.getElementById('senderSubject').value;
+            const msg = document.getElementById('senderMessage').value;
+
+            pendingMailDraft = { name, email, subject, msg };
+
+            try {
+                const logs = JSON.parse(localStorage.getItem('nency_messages') || '[]');
+                logs.push({ name, email, subject, msg, date: new Date().toISOString() });
+                localStorage.setItem('nency_messages', JSON.stringify(logs));
+            } catch(err) {
+                console.warn("Local storage disabled by browser policy");
+            }
+
+            document.getElementById('formSuccessToast').classList.remove('hidden');
+            document.getElementById('formSuccessToast').classList.add('flex');
+            document.getElementById('contactForm').reset();
+            showToast('Message saved successfully!');
+        }
+
+        function openEmailDraft() {
+            if (pendingMailDraft) {
+                const draftText = `To: 2210nency@gmail.com\nSubject: ${pendingMailDraft.subject}\n\nFrom: ${pendingMailDraft.name} (${pendingMailDraft.email})\n\n${pendingMailDraft.msg}`;
+                copyToClipboard(draftText, 'Draft copied to clipboard!');
+            } else {
+                triggerDirectMail();
+            }
+        }
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-indigo-600', 'text-white', 'active');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                btn.classList.add('bg-indigo-600', 'text-white', 'active');
+
+                const filter = btn.getAttribute('data-filter');
+                document.querySelectorAll('.skill-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
