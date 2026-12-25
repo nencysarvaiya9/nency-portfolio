@@ -347,7 +347,7 @@ button.project-visual { width: 100%; padding: 0; border: 0; color: inherit; text
   gap: 14px;
   align-items: start;
   padding: 23px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 0;
 }
 .service-row > span { padding-top: 5px; font-family: "DM Mono", monospace; font-size: 10px; color: rgba(23,23,26,0.52); }
 .service-row h3 { margin: 0; font-family: "Instrument Serif", serif; font-size: 26px; font-weight: 400; }
