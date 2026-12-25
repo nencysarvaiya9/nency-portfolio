@@ -273,14 +273,6 @@ function App() {
           </div>
         </section>
 
-        <section className="marquee" aria-label="Capabilities">
-          <div>
-            <span>Brand identity</span><b>✦</b>
-            <span>Social visuals</span><b>✦</b>
-            <span>Web design & development</span><b>✦</b>
-          </div>
-        </section>
-
         <section className="work section" id="work">
           <div className="section-heading">
             <p className="section-label">01 / Selected work</p>

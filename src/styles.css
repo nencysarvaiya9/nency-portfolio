@@ -183,30 +183,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
 }
 .hero-index strong { margin-top: 5px; font-size: 19px; letter-spacing: -0.05em; }
 
-.marquee {
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 14px 20px;
-  background: transparent;
-  color: var(--ink);
-}
-.marquee div {
-  display: flex;
-  width: min(100%, 1120px);
-  min-width: 0;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 26px;
-  font-family: "Instrument Serif", serif;
-  font-size: clamp(18px, 2vw, 24px);
-  text-align: center;
-}
-.marquee b { color: #a99cff; font-size: 12px; }
-
 .section { width: min(1120px, calc(100% - 48px)); margin-inline: auto; padding: 120px 0; }
 .section-label { margin: 0; color: rgba(23,23,26,0.55); }
 .about-grid {
