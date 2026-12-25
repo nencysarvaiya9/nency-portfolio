@@ -1,6 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
+const emailAddress = "2210nency@gmail.com";
+const gmailComposeUrl = (subject) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddress)}&su=${encodeURIComponent(subject)}`;
+const mailtoUrl = (subject) =>
+  `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}`;
+
 const projects = [
   {
     number: "01",
@@ -31,8 +37,7 @@ const projects = [
     description:
       "A concept identity for a slow-living brand, exploring a calm wordmark, tactile colors, and social-ready layouts.",
     tags: ["Identity", "Typography", "Social"],
-    link: "mailto:2210nency@gmail.com?subject=Tell%20me%20about%20the%20Serein%20concept",
-    linkLabel: "Ask about this concept",
+    linkLabel: "View concept",
     visual: "identity",
   },
 ];
@@ -167,6 +172,9 @@ function ThreeScene() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [selectedProject, setSelectedProject] = useState(null);
+  const conceptDialogRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
   useEffect(() => {
     const sections = [...document.querySelectorAll("section[id]")];
@@ -182,6 +190,21 @@ function App() {
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!selectedProject) return undefined;
+
+    previousFocusRef.current = document.activeElement;
+    conceptDialogRef.current?.focus();
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      previousFocusRef.current?.focus();
+    };
+  }, [selectedProject]);
 
   const navItems = [
     ["work", "Work"],
@@ -239,7 +262,7 @@ function App() {
             </p>
             <div className="hero-actions">
               <a className="button primary" href="#work">Explore selected work <span>↘</span></a>
-              <a className="button ghost" href="mailto:2210nency@gmail.com">Start a conversation <span>↗</span></a>
+              <a className="button ghost" href={mailtoUrl("Let’s work together")}>Start a conversation <span>↗</span></a>
             </div>
           </div>
           <div className="hero-stamp" aria-hidden="true">
@@ -267,11 +290,12 @@ function App() {
             <span>A few things I’ve made</span>
           </div>
           <div className="project-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.title}>
-                <a className={`project-visual visual-${project.visual}`} href={project.link} target={project.link.startsWith("mailto:") ? undefined : "_blank"} rel={project.link.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={project.linkLabel}>
+            {projects.map((project) => {
+              const isConcept = project.visual === "identity";
+              const visualContent = (
+                <>
                   <span className="project-number">{project.number}</span>
-                  {project.visual === "identity" ? (
+                  {isConcept ? (
                     <div className="identity-art" aria-hidden="true">
                       <span className="identity-kicker">BOTANICAL GOODS · EST. 2025</span>
                       <strong>serein</strong>
@@ -285,22 +309,54 @@ function App() {
                       <span className="visual-caption">{project.visual === "flower" ? "A little moment of wonder" : "Personal design playground"}</span>
                     </>
                   )}
-                </a>
-                <div className="project-meta">
-                  <p>{project.type}</p>
-                  <h3>{project.title}</h3>
-                  <p className="project-description">{project.description}</p>
-                  <div className="project-footer">
-                    <div className="tags">
-                      {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                    </div>
-                    <a href={project.link} target={project.link.startsWith("mailto:") ? undefined : "_blank"} rel={project.link.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={project.linkLabel}>
-                      {project.linkLabel} <span>↗</span>
+                </>
+              );
+
+              return (
+                <article className="project-card" key={project.title}>
+                  {isConcept ? (
+                    <button
+                      className={`project-visual visual-${project.visual}`}
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      aria-haspopup="dialog"
+                      aria-label={project.linkLabel}
+                    >
+                      {visualContent}
+                    </button>
+                  ) : (
+                    <a
+                      className={`project-visual visual-${project.visual}`}
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={project.linkLabel}
+                    >
+                      {visualContent}
                     </a>
+                  )}
+                  <div className="project-meta">
+                    <p>{project.type}</p>
+                    <h3>{project.title}</h3>
+                    <p className="project-description">{project.description}</p>
+                    <div className="project-footer">
+                      <div className="tags">
+                        {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                      </div>
+                      {isConcept ? (
+                        <button className="project-action" type="button" onClick={() => setSelectedProject(project)} aria-haspopup="dialog">
+                          {project.linkLabel} <span>↗</span>
+                        </button>
+                      ) : (
+                        <a className="project-action" href={project.link} target="_blank" rel="noreferrer" aria-label={project.linkLabel}>
+                          {project.linkLabel} <span>↗</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -349,12 +405,14 @@ function App() {
           <p className="section-label">04 / Get in touch</p>
           <h2>Let’s make<br />something <em>good.</em></h2>
           <p className="contact-intro">Have a brand, website, or creative idea in mind? Tell me a little about it.</p>
-          <a href="mailto:2210nency@gmail.com?subject=Let%27s%20work%20together" className="contact-button">
+          <a href={mailtoUrl("Let’s work together")} className="contact-button">
             Email me <span>↗</span>
           </a>
-          <a href="mailto:2210nency@gmail.com" className="contact-link">
-            2210nency@gmail.com
-          </a>
+          <p className="email-fallback">
+            <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
+            <span> · </span>
+            <a href={gmailComposeUrl("Let’s work together")} target="_blank" rel="noreferrer">Open Gmail</a>
+          </p>
         </section>
       </main>
 
@@ -363,6 +421,46 @@ function App() {
         <p>Independent creative · Gujarat, India</p>
         <a href="#home">Back to top ↑</a>
       </footer>
+
+      {selectedProject && (
+        <div
+          className="concept-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedProject(null);
+          }}
+        >
+          <section
+            className="concept-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="concept-title"
+            tabIndex={-1}
+            ref={conceptDialogRef}
+          >
+            <button className="concept-close" type="button" onClick={() => setSelectedProject(null)} aria-label="Close Serein concept">
+              ×
+            </button>
+            <div className="concept-preview">
+              <div className="identity-art" aria-hidden="true">
+                <span className="identity-kicker">BOTANICAL GOODS · EST. 2025</span>
+                <strong>serein</strong>
+                <i>slow down, softly.</i>
+                <span className="identity-seal">S<br />—<br />01</span>
+              </div>
+            </div>
+            <p className="section-label">Self-initiated brand concept</p>
+            <h2 id="concept-title">Serein</h2>
+            <p className="concept-description">
+              A gentle visual direction for an imagined botanical and slow-living brand. The concept pairs an editorial wordmark with a muted, earthy palette and a calm social identity.
+            </p>
+            <p className="concept-disclaimer">Exploratory portfolio concept · Not commissioned client work</p>
+            <a className="contact-button" href={mailtoUrl("Let’s talk about the Serein concept")}>
+              Discuss a brand project <span>↗</span>
+            </a>
+            <p className="email-fallback">Or <a href={gmailComposeUrl("Let’s talk about the Serein concept")} target="_blank" rel="noreferrer">open Gmail</a></p>
+          </section>
+        </div>
+      )}
     </>
   );
 }

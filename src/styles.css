@@ -17,6 +17,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
 
 .nav-shell {
   position: fixed;
@@ -243,6 +244,7 @@ button { font: inherit; }
   background: #dcd8f8;
   border-radius: 3px;
 }
+button.project-visual { width: 100%; padding: 0; border: 0; color: inherit; text-align: left; cursor: pointer; }
 .project-visual.visual-portfolio { background: #d9dfcf; }
 .project-visual.visual-identity { background: #e7ddd0; }
 .visual-caption {
@@ -301,13 +303,13 @@ button { font: inherit; }
 .project-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags span { border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; font-family: "DM Mono", monospace; font-size: 9px; }
-.project-footer a {
+.project-action {
   min-height: 42px; display: inline-flex; align-items: center; gap: 12px;
-  border-radius: 999px; padding: 0 15px; background: var(--ink); color: white;
-  font-size: 10px; font-weight: 700; transition: 180ms ease; white-space: nowrap;
+  border: 0; border-radius: 999px; padding: 0 15px; background: var(--ink); color: white;
+  font-size: 10px; font-weight: 700; transition: 180ms ease; white-space: nowrap; cursor: pointer;
 }
-.project-footer a span { color: #bdb4ff; font-size: 15px; }
-.project-footer a:hover { background: var(--violet); transform: translateY(-2px); }
+.project-action span { color: #bdb4ff; font-size: 15px; }
+.project-action:hover { background: var(--violet); transform: translateY(-2px); }
 .identity-art {
   position: absolute;
   inset: 14% 18%;
@@ -380,8 +382,62 @@ button { font: inherit; }
 .contact-button { display: inline-flex; align-items: center; gap: 22px; border-radius: 999px; background: #ab9fff; color: var(--ink); padding: 15px 20px; font-size: 12px; font-weight: 700; transition: transform 180ms ease, background 180ms ease; }
 .contact-button:hover { transform: translateY(-2px); background: white; }
 .contact-button span { font-size: 17px; }
-.contact-link { margin-top: 20px; padding: 6px 0; color: rgba(255,255,255,0.65); font-size: 11px; }
-.contact-link span { color: #ab9fff; margin-left: 16px; }
+.email-fallback { margin: 18px 0 0; color: rgba(255,255,255,0.58); font-size: 10px; }
+.email-fallback a { margin-left: 4px; color: white; text-decoration: underline; text-underline-offset: 3px; }
+.concept-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 24px;
+  background: rgba(15, 15, 19, 0.72);
+  backdrop-filter: blur(8px);
+}
+.concept-dialog {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,0.55);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.28);
+}
+.concept-dialog:focus { outline: none; }
+.concept-close {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(250,250,247,0.9);
+  color: var(--ink);
+  font-size: 24px;
+  cursor: pointer;
+}
+.concept-preview {
+  position: relative;
+  height: 250px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  background: #e7ddd0;
+}
+.concept-preview .identity-art { inset: 12% 18%; }
+.concept-dialog h2 {
+  margin: 10px 0;
+  font-family: "Instrument Serif", serif;
+  font-size: 54px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+.concept-description { margin: 0; color: rgba(23,23,26,0.7); font-size: 13px; line-height: 1.75; }
+.concept-disclaimer { margin: 16px 0 20px; font-family: "DM Mono", monospace; font-size: 9px; color: rgba(23,23,26,0.56); }
 
 footer {
   height: 100px;
