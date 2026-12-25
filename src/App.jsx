@@ -65,6 +65,12 @@ const services = [
   },
 ];
 
+const capabilities = [
+  "Brand identity",
+  "Social visuals",
+  "Web design & development",
+];
+
 function ThreeScene() {
   const mountRef = useRef(null);
 
@@ -173,6 +179,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [selectedProject, setSelectedProject] = useState(null);
+  const [capabilityRotation, setCapabilityRotation] = useState(0);
   const conceptDialogRef = useRef(null);
   const previousFocusRef = useRef(null);
 
@@ -270,6 +277,55 @@ function App() {
           <div className="hero-index" aria-label="Portfolio introduction">
             <span>Based in</span>
             <strong>Gujarat, IN</strong>
+          </div>
+        </section>
+
+        <section className="capabilities" aria-label="Capabilities">
+          <div className="capability-carousel">
+            <button
+              className="orbit-control"
+              type="button"
+              aria-label="Rotate capabilities backward"
+              onClick={() => setCapabilityRotation((rotation) => rotation - 120)}
+            >
+              ←
+            </button>
+            <div
+              className="orbit-stage"
+              role="group"
+              aria-label="Move the pointer across the orbit to rotate the capabilities"
+              onPointerMove={(event) => {
+                const bounds = event.currentTarget.getBoundingClientRect();
+                const position = (event.clientX - bounds.left) / bounds.width - 0.5;
+                setCapabilityRotation(position * 240);
+              }}
+            >
+              <div className="orbit-track" aria-hidden="true" />
+              {capabilities.map((label, index) => {
+                const angle = ((index * 120 + capabilityRotation) * Math.PI) / 180;
+                return (
+                  <span
+                    className="orbit-label"
+                    key={label}
+                    style={{
+                      left: `${50 + Math.cos(angle) * 30}%`,
+                      top: `${50 + Math.sin(angle) * 30}%`,
+                    }}
+                  >
+                    {label}
+                  </span>
+                );
+              })}
+            </div>
+            <button
+              className="orbit-control"
+              type="button"
+              aria-label="Rotate capabilities forward"
+              onClick={() => setCapabilityRotation((rotation) => rotation + 120)}
+            >
+              →
+            </button>
+            <p className="orbit-hint">Move your cursor or use the arrows</p>
           </div>
         </section>
 

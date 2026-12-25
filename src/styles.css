@@ -183,6 +183,80 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
 }
 .hero-index strong { margin-top: 5px; font-size: 19px; letter-spacing: -0.05em; }
 
+.capabilities { padding: 14px 24px 24px; }
+.capability-carousel {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  grid-template-rows: 150px auto;
+  align-items: center;
+  column-gap: 14px;
+}
+.orbit-stage {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: 140px;
+  touch-action: pan-y;
+}
+.orbit-track {
+  position: absolute;
+  left: 20%;
+  top: 13%;
+  width: 60%;
+  height: 74%;
+  border: 1px solid rgba(23, 23, 26, 0.16);
+  border-radius: 50%;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+.orbit-label {
+  position: absolute;
+  z-index: 1;
+  max-width: 40%;
+  padding: 9px 14px;
+  border: 1px solid rgba(23, 23, 26, 0.14);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 5px 16px rgba(23, 23, 26, 0.06);
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(14px, 1.8vw, 21px);
+  line-height: 1.15;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  transition: left 380ms cubic-bezier(0.2, 0.8, 0.2, 1), top 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+.orbit-control {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(23, 23, 26, 0.18);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+.orbit-control:first-child { grid-column: 1; grid-row: 1; }
+.orbit-control:nth-of-type(2) { grid-column: 3; grid-row: 1; }
+.orbit-control:hover { background: var(--ink); color: white; }
+.orbit-hint {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: -5px 0 0;
+  color: rgba(23, 23, 26, 0.48);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 .section { width: min(1120px, calc(100% - 48px)); margin-inline: auto; padding: 120px 0; }
 .section-label { margin: 0; color: rgba(23,23,26,0.55); }
 .about-grid {
@@ -471,6 +545,12 @@ footer > a:last-child { text-align: right; }
   .scene { width: 360px; height: 360px; right: -210px; top: 67%; }
   .hero-stamp { right: 20px; bottom: 80px; font-size: 8px; }
   .hero-index { right: 18px; bottom: 18px; }
+  .capabilities { padding: 10px 12px 20px; }
+  .capability-carousel { grid-template-columns: 36px minmax(0, 1fr) 36px; column-gap: 6px; grid-template-rows: 126px auto; }
+  .orbit-stage { height: 118px; }
+  .orbit-track { top: 13%; height: 74%; }
+  .orbit-label { padding: 7px 8px; font-size: 13px; }
+  .orbit-control { width: 34px; height: 34px; font-size: 17px; }
   .section { width: calc(100% - 36px); padding: 82px 0; }
   .about-grid { margin-top: 36px; }
   .about-grid h2, .services-layout h2 { font-size: 52px; }
@@ -488,5 +568,5 @@ footer > a:last-child { text-align: right; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .project-sphere, .identity-art, .contact-button { transition: none; }
+  .project-sphere, .identity-art, .contact-button, .orbit-label, .orbit-control { transition: none; }
 }
