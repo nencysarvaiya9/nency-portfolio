@@ -282,14 +282,6 @@ function App() {
 
         <section className="capabilities" aria-label="Capabilities">
           <div className="capability-carousel">
-            <button
-              className="orbit-control"
-              type="button"
-              aria-label="Rotate capabilities backward"
-              onClick={() => setCapabilityRotation((rotation) => rotation - 120)}
-            >
-              ←
-            </button>
             <div
               className="orbit-stage"
               role="group"
@@ -317,15 +309,6 @@ function App() {
                 );
               })}
             </div>
-            <button
-              className="orbit-control"
-              type="button"
-              aria-label="Rotate capabilities forward"
-              onClick={() => setCapabilityRotation((rotation) => rotation + 120)}
-            >
-              →
-            </button>
-            <p className="orbit-hint">Move your cursor or use the arrows</p>
           </div>
         </section>
 

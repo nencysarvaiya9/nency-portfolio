@@ -188,14 +188,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
   width: min(1120px, 100%);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 48px;
-  grid-template-rows: 150px auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 150px;
   align-items: center;
-  column-gap: 14px;
 }
 .orbit-stage {
   position: relative;
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1;
   width: 100%;
   height: 140px;
@@ -228,33 +227,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
   transform: translate(-50%, -50%);
   transition: left 380ms cubic-bezier(0.2, 0.8, 0.2, 1), top 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
   pointer-events: none;
-}
-.orbit-control {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(23, 23, 26, 0.18);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink);
-  font-size: 20px;
-  cursor: pointer;
-  transition: background 180ms ease, color 180ms ease;
-}
-.orbit-control:first-child { grid-column: 1; grid-row: 1; }
-.orbit-control:nth-of-type(2) { grid-column: 3; grid-row: 1; }
-.orbit-control:hover { background: var(--ink); color: white; }
-.orbit-hint {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  margin: -5px 0 0;
-  color: rgba(23, 23, 26, 0.48);
-  font-family: "DM Mono", monospace;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-align: center;
-  text-transform: uppercase;
 }
 
 .section { width: min(1120px, calc(100% - 48px)); margin-inline: auto; padding: 120px 0; }
@@ -546,11 +518,10 @@ footer > a:last-child { text-align: right; }
   .hero-stamp { right: 20px; bottom: 80px; font-size: 8px; }
   .hero-index { right: 18px; bottom: 18px; }
   .capabilities { padding: 10px 12px 20px; }
-  .capability-carousel { grid-template-columns: 36px minmax(0, 1fr) 36px; column-gap: 6px; grid-template-rows: 126px auto; }
+  .capability-carousel { grid-template-rows: 126px; }
   .orbit-stage { height: 118px; }
   .orbit-track { top: 13%; height: 74%; }
   .orbit-label { padding: 7px 8px; font-size: 13px; }
-  .orbit-control { width: 34px; height: 34px; font-size: 17px; }
   .section { width: calc(100% - 36px); padding: 82px 0; }
   .about-grid { margin-top: 36px; }
   .about-grid h2, .services-layout h2 { font-size: 52px; }
@@ -568,5 +539,5 @@ footer > a:last-child { text-align: right; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .project-sphere, .identity-art, .contact-button, .orbit-label, .orbit-control { transition: none; }
+  .project-sphere, .identity-art, .contact-button, .orbit-label { transition: none; }
 }
