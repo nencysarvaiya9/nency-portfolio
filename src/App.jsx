@@ -278,8 +278,6 @@ function App() {
             <span>Brand identity</span><b>✦</b>
             <span>Social visuals</span><b>✦</b>
             <span>Web design & development</span><b>✦</b>
-            <span>Brand identity</span><b>✦</b>
-            <span>Social visuals</span>
           </div>
         </section>
 
