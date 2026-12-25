@@ -183,49 +183,53 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
 }
 .hero-index strong { margin-top: 5px; font-size: 19px; letter-spacing: -0.05em; }
 
-.capabilities { padding: 14px 24px 24px; }
+.capabilities {
+  min-height: 86svh;
+  display: grid;
+  place-items: center;
+  padding: 28px 24px;
+}
 .capability-carousel {
   width: min(1120px, 100%);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 150px;
-  align-items: center;
+  place-items: center;
 }
 .orbit-stage {
   position: relative;
-  grid-column: 1;
-  grid-row: 1;
   width: 100%;
-  height: 140px;
+  height: min(82svh, 800px);
+  min-height: 420px;
+  perspective: 1300px;
   touch-action: pan-y;
 }
 .orbit-track {
   position: absolute;
-  left: 20%;
-  top: 13%;
-  width: 60%;
-  height: 74%;
+  left: 50%;
+  top: 50%;
+  width: min(84vw, 72svh, 760px);
+  aspect-ratio: 1;
   border: 1px solid rgba(23, 23, 26, 0.16);
   border-radius: 50%;
-  transform: rotate(-7deg);
+  box-shadow: inset 0 0 70px rgba(122, 103, 255, 0.035), 0 0 70px rgba(122, 103, 255, 0.035);
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 .orbit-label {
   position: absolute;
   z-index: 1;
-  max-width: 40%;
-  padding: 9px 14px;
-  border: 1px solid rgba(23, 23, 26, 0.14);
+  max-width: min(70vw, 540px);
+  padding: clamp(16px, 2.4vw, 32px);
+  border: 1px solid rgba(23, 23, 26, 0.12);
   border-radius: 999px;
-  background: var(--paper);
-  box-shadow: 0 5px 16px rgba(23, 23, 26, 0.06);
+  background: rgba(241, 240, 235, 0.94);
+  box-shadow: 0 20px 70px rgba(23, 23, 26, 0.1);
   font-family: "Instrument Serif", serif;
-  font-size: clamp(14px, 1.8vw, 21px);
-  line-height: 1.15;
+  font-size: clamp(26px, 4.3vw, 60px);
+  line-height: 1.02;
   text-align: center;
   transform: translate(-50%, -50%);
-  transition: left 380ms cubic-bezier(0.2, 0.8, 0.2, 1), top 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: left 480ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 480ms ease;
   pointer-events: none;
 }
 
@@ -517,11 +521,10 @@ footer > a:last-child { text-align: right; }
   .scene { width: 360px; height: 360px; right: -210px; top: 67%; }
   .hero-stamp { right: 20px; bottom: 80px; font-size: 8px; }
   .hero-index { right: 18px; bottom: 18px; }
-  .capabilities { padding: 10px 12px 20px; }
-  .capability-carousel { grid-template-rows: 126px; }
-  .orbit-stage { height: 118px; }
-  .orbit-track { top: 13%; height: 74%; }
-  .orbit-label { padding: 7px 8px; font-size: 13px; }
+  .capabilities { min-height: 78svh; padding: 18px 12px; }
+  .orbit-stage { height: 70svh; min-height: 390px; }
+  .orbit-track { width: min(84vw, 62svh, 760px); }
+  .orbit-label { max-width: 72vw; padding: 14px 18px; font-size: clamp(24px, 7vw, 34px); }
   .section { width: calc(100% - 36px); padding: 82px 0; }
   .about-grid { margin-top: 36px; }
   .about-grid h2, .services-layout h2 { font-size: 52px; }

@@ -295,13 +295,18 @@ function App() {
               <div className="orbit-track" aria-hidden="true" />
               {capabilities.map((label, index) => {
                 const angle = ((index * 120 + capabilityRotation) * Math.PI) / 180;
+                const depth = Math.cos(angle);
+                const foreground = (depth + 1) / 2;
                 return (
                   <span
                     className="orbit-label"
                     key={label}
                     style={{
-                      left: `${50 + Math.cos(angle) * 30}%`,
-                      top: `${50 + Math.sin(angle) * 30}%`,
+                      left: `${50 + Math.sin(angle) * 32}%`,
+                      top: "50%",
+                      transform: `translate(-50%, -50%) translateZ(${depth * 230}px) scale(${0.7 + foreground * 0.3})`,
+                      opacity: 0.38 + foreground * 0.62,
+                      zIndex: Math.round(foreground * 10),
                     }}
                   >
                     {label}
