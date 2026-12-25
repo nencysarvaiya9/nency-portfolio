@@ -9,7 +9,7 @@ const projects = [
     description:
       "A playful, immersive web experience built around motion, atmosphere, and real-time 3D graphics.",
     tags: ["React", "Three.js", "Vite"],
-    link: "https://nencysarvaiya9.github.io/love-flower/",
+    link: "https://love-flower-rho.vercel.app/",
   },
   {
     number: "02",
