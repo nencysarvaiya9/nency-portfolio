@@ -297,15 +297,16 @@ function App() {
                 const angle = ((index * 120 + capabilityRotation) * Math.PI) / 180;
                 const depth = Math.cos(angle);
                 const foreground = (depth + 1) / 2;
+                const scale = 0.35 + foreground * 0.65;
                 return (
                   <span
                     className="orbit-label"
                     key={label}
                     style={{
-                      left: `${50 + Math.sin(angle) * 32}%`,
+                      left: `${50 + Math.sin(angle) * 38}%`,
                       top: "50%",
-                      transform: `translate(-50%, -50%) translateZ(${depth * 230}px) scale(${0.7 + foreground * 0.3})`,
-                      opacity: 0.38 + foreground * 0.62,
+                      transform: `translate(-50%, -50%) translateZ(${depth * 230}px) scale(${scale})`,
+                      opacity: 0.22 + foreground * 0.78,
                       zIndex: Math.round(foreground * 10),
                     }}
                   >
