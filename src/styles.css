@@ -329,7 +329,7 @@ button.project-visual { width: 100%; padding: 0; border: 0; color: inherit; text
 .identity-art i { margin-top: 2px; font-family: "Instrument Serif", serif; font-size: 18px; }
 .identity-seal { position: absolute; right: 12px; bottom: 12px; font-family: "DM Mono", monospace; font-size: 8px; line-height: 1.5; text-align: center; }
 
-.services { border-top: 1px solid var(--line); }
+.services { border-top: 0; }
 .services-layout { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 80px; margin-top: 52px; }
 .services-layout h2 {
   margin: 0;
