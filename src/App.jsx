@@ -262,7 +262,6 @@ function App() {
             </p>
             <div className="hero-actions">
               <a className="button primary" href="#work">Explore selected work <span>↘</span></a>
-              <a className="button ghost" href={mailtoUrl("Let’s work together")}>Start a conversation <span>↗</span></a>
             </div>
           </div>
           <div className="hero-stamp" aria-hidden="true">
