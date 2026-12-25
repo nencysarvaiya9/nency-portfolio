@@ -292,7 +292,6 @@ function App() {
                 setCapabilityRotation(position * 240);
               }}
             >
-              <div className="orbit-track" aria-hidden="true" />
               {capabilities.map((label, index) => {
                 const angle = ((index * 120 + capabilityRotation) * Math.PI) / 180;
                 const depth = Math.cos(angle);

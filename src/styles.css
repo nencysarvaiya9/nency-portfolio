@@ -203,25 +203,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
   perspective: 1300px;
   touch-action: pan-y;
 }
-.orbit-track {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(88vw, 1040px);
-  aspect-ratio: 1.75 / 1;
-  border: 2px solid rgba(23, 23, 26, 0.82);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.orbit-track::after {
-  content: "";
-  position: absolute;
-  inset: 5px -5px 4px 5px;
-  border: 1px solid rgba(23, 23, 26, 0.35);
-  border-radius: 50%;
-  transform: rotate(-1deg);
-}
 .orbit-label {
   position: absolute;
   z-index: 1;
@@ -526,7 +507,6 @@ footer > a:last-child { text-align: right; }
   .hero-index { right: 18px; bottom: 18px; }
   .capabilities { min-height: 78svh; padding: 18px 12px; }
   .orbit-stage { height: 70svh; min-height: 390px; }
-  .orbit-track { width: min(88vw, 420px); }
   .orbit-label { max-width: 72vw; padding: 4px; font-size: clamp(18px, 5vw, 24px); }
   .section { width: calc(100% - 36px); padding: 82px 0; }
   .about-grid { margin-top: 36px; }
