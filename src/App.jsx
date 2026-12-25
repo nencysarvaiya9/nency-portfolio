@@ -5,30 +5,59 @@ const projects = [
   {
     number: "01",
     title: "Love Flower",
-    type: "Interactive 3D experience",
+    type: "Creative development · Live project",
     description:
-      "A playful, immersive web experience built around motion, atmosphere, and real-time 3D graphics.",
+      "A playful, immersive web experience shaped with expressive motion and real-time 3D graphics.",
     tags: ["React", "Three.js", "Vite"],
     link: "https://love-flower-rho.vercel.app/",
+    linkLabel: "Visit live site",
+    visual: "flower",
   },
   {
     number: "02",
-    title: "Developer Portfolio",
-    type: "Personal website",
+    title: "Nency Portfolio",
+    type: "Web design & development · Personal project",
     description:
-      "A responsive portfolio focused on clear storytelling, strong visual hierarchy, and a memorable interface.",
-    tags: ["HTML", "CSS", "JavaScript"],
+      "A personal portfolio exploring editorial typography, warm neutrals, and small interactive details.",
+    tags: ["React", "CSS", "Three.js"],
     link: "https://nencysarvaiya9.github.io/nency-portfolio/",
+    linkLabel: "View live site",
+    visual: "portfolio",
+  },
+  {
+    number: "03",
+    title: "Serein",
+    type: "Brand identity · Self-initiated concept",
+    description:
+      "A concept identity for a slow-living brand, exploring a calm wordmark, tactile colors, and social-ready layouts.",
+    tags: ["Identity", "Typography", "Social"],
+    link: "mailto:2210nency@gmail.com?subject=Tell%20me%20about%20the%20Serein%20concept",
+    linkLabel: "Ask about this concept",
+    visual: "identity",
   },
 ];
 
-const skills = [
-  ["HTML", "Semantic structure"],
-  ["CSS", "Responsive design"],
-  ["JavaScript", "Interactive interfaces"],
-  ["React", "Component systems"],
-  ["Three.js", "3D experiences"],
-  ["Git", "Version control"],
+const services = [
+  {
+    number: "01",
+    name: "Brand identity & logo design",
+    detail: "Distinctive visual foundations, from logo directions to color and type systems.",
+  },
+  {
+    number: "02",
+    name: "Social media visuals",
+    detail: "On-brand posts, campaign graphics, and swipeable carousel designs.",
+  },
+  {
+    number: "03",
+    name: "Responsive website design",
+    detail: "Clear, responsive page designs made to feel considered on every screen.",
+  },
+  {
+    number: "04",
+    name: "Website development & landing pages",
+    detail: "Fast, interactive websites and focused landing pages built for the web.",
+  },
 ];
 
 function ThreeScene() {
@@ -137,7 +166,6 @@ function ThreeScene() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
@@ -155,17 +183,10 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  const copyEmail = async () => {
-    await navigator.clipboard.writeText("2210nency@gmail.com");
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
-
   const navItems = [
-    ["home", "Home"],
-    ["about", "About"],
     ["work", "Work"],
-    ["skills", "Skills"],
+    ["services", "Services"],
+    ["about", "About"],
   ];
 
   return (
@@ -207,69 +228,64 @@ function App() {
         <section className="hero" id="home">
           <ThreeScene />
           <div className="hero-copy">
-            <p className="eyebrow"><span /> Frontend developer & student</p>
+            <p className="eyebrow"><span /> Graphic designer & web developer</p>
             <h1>
-              Designing<br />
-              <em>digital</em> experiences.
+              Ideas made<br />
+              <em>visible.</em>
             </h1>
             <p className="hero-intro">
-              I’m Nency — a B.E. student in Gujarat crafting thoughtful,
-              accessible interfaces for the web.
+              Thoughtful visuals and engaging websites for people building
+              something meaningful.
             </p>
             <div className="hero-actions">
-              <a className="button primary" href="#work">Explore work <span>↘</span></a>
-              <button className="button ghost" type="button" onClick={copyEmail}>
-                {copied ? "Email copied!" : "Copy email"}
-              </button>
+              <a className="button primary" href="#work">Explore selected work <span>↘</span></a>
+              <a className="button ghost" href="mailto:2210nency@gmail.com">Start a conversation <span>↗</span></a>
             </div>
           </div>
+          <div className="hero-stamp" aria-hidden="true">
+            <span>DESIGN</span><b>×</b><span>DEVELOP</span>
+          </div>
           <div className="hero-index" aria-label="Portfolio introduction">
-            <span>Portfolio</span>
-            <strong>2026</strong>
+            <span>Based in</span>
+            <strong>Gujarat, IN</strong>
           </div>
         </section>
 
         <section className="marquee" aria-label="Capabilities">
           <div>
-            <span>Frontend development</span><b>✦</b>
-            <span>Responsive interfaces</span><b>✦</b>
-            <span>Creative coding</span><b>✦</b>
-            <span>Frontend development</span><b>✦</b>
-            <span>Responsive interfaces</span>
-          </div>
-        </section>
-
-        <section className="about section" id="about">
-          <p className="section-label">01 / About</p>
-          <div className="about-grid">
-            <h2>I turn ideas into <em>clear</em> and engaging interfaces.</h2>
-            <div className="about-copy">
-              <p>
-                I’m a frontend-focused developer who enjoys the space where
-                code, design, and interaction meet. I care about clean
-                structure, usable experiences, and the small details that make
-                a website feel alive.
-              </p>
-              <a className="text-link" href="https://github.com/nencysarvaiya9" target="_blank" rel="noreferrer">
-                View GitHub <span>↗</span>
-              </a>
-            </div>
+            <span>Brand identity</span><b>✦</b>
+            <span>Social visuals</span><b>✦</b>
+            <span>Web design & development</span><b>✦</b>
+            <span>Brand identity</span><b>✦</b>
+            <span>Social visuals</span>
           </div>
         </section>
 
         <section className="work section" id="work">
           <div className="section-heading">
-            <p className="section-label">02 / Selected work</p>
-            <span>2025—2026</span>
+            <p className="section-label">01 / Selected work</p>
+            <span>A few things I’ve made</span>
           </div>
           <div className="project-grid">
             {projects.map((project) => (
               <article className="project-card" key={project.title}>
-                <div className="project-visual">
+                <a className={`project-visual visual-${project.visual}`} href={project.link} target={project.link.startsWith("mailto:") ? undefined : "_blank"} rel={project.link.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={project.linkLabel}>
                   <span className="project-number">{project.number}</span>
-                  <div className="project-orbit" />
-                  <div className="project-sphere" />
-                </div>
+                  {project.visual === "identity" ? (
+                    <div className="identity-art" aria-hidden="true">
+                      <span className="identity-kicker">BOTANICAL GOODS · EST. 2025</span>
+                      <strong>serein</strong>
+                      <i>slow down, softly.</i>
+                      <span className="identity-seal">S<br />—<br />01</span>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="project-orbit" />
+                      <div className="project-sphere" />
+                      <span className="visual-caption">{project.visual === "flower" ? "A little moment of wonder" : "Personal design playground"}</span>
+                    </>
+                  )}
+                </a>
                 <div className="project-meta">
                   <p>{project.type}</p>
                   <h3>{project.title}</h3>
@@ -278,8 +294,8 @@ function App() {
                     <div className="tags">
                       {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
                     </div>
-                    <a href={project.link} target="_blank" rel="noreferrer" aria-label={`View ${project.title}`}>
-                      ↗
+                    <a href={project.link} target={project.link.startsWith("mailto:") ? undefined : "_blank"} rel={project.link.startsWith("mailto:") ? undefined : "noreferrer"} aria-label={project.linkLabel}>
+                      {project.linkLabel} <span>↗</span>
                     </a>
                   </div>
                 </div>
@@ -288,35 +304,63 @@ function App() {
           </div>
         </section>
 
-        <section className="skills section" id="skills">
-          <p className="section-label">03 / Skills</p>
-          <div className="skills-layout">
-            <h2>Tools I use to bring ideas to life.</h2>
-            <div className="skill-list">
-              {skills.map(([name, detail], index) => (
-                <div className="skill-row" key={name}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <strong>{name}</strong>
-                  <p>{detail}</p>
-                  <b>+</b>
-                </div>
+        <section className="services section" id="services">
+          <div className="section-heading">
+            <p className="section-label">02 / Ways I can help</p>
+            <span>From first sketch to final launch</span>
+          </div>
+          <div className="services-layout">
+            <h2>Good design,<br /><em>made useful.</em></h2>
+            <div className="service-list">
+              {services.map((service) => (
+                <article className="service-row" key={service.number}>
+                  <span>{service.number}</span>
+                  <div>
+                    <h3>{service.name}</h3>
+                    <p>{service.detail}</p>
+                  </div>
+                  <b aria-hidden="true">↗</b>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
+        <section className="about section" id="about">
+          <p className="section-label">03 / A little about me</p>
+          <div className="about-grid">
+            <h2>Design-minded.<br /><em>Code-curious.</em></h2>
+            <div className="about-copy">
+              <p>
+                I’m Nency, a graphic designer and web developer in Gujarat.
+                I bring visual ideas and code together to make identities and
+                digital experiences feel clear, thoughtful, and a little
+                unexpected.
+              </p>
+              <div className="trust-note">
+                <span>✦</span>
+                <p>Independent creative · Ahmedabad, India<br />Currently open to thoughtful collaborations</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="contact" id="contact">
-          <p className="section-label">04 / Contact</p>
-          <h2>Have a project<br />in mind?</h2>
+          <p className="section-label">04 / Get in touch</p>
+          <h2>Let’s make<br />something <em>good.</em></h2>
+          <p className="contact-intro">Have a brand, website, or creative idea in mind? Tell me a little about it.</p>
+          <a href="mailto:2210nency@gmail.com?subject=Let%27s%20work%20together" className="contact-button">
+            Email me <span>↗</span>
+          </a>
           <a href="mailto:2210nency@gmail.com" className="contact-link">
-            2210nency@gmail.com <span>↗</span>
+            2210nency@gmail.com
           </a>
         </section>
       </main>
 
       <footer>
         <a className="brand" href="#home">NS<span>.</span></a>
-        <p>Gujarat, India · 2026</p>
+        <p>Independent creative · Gujarat, India</p>
         <a href="#home">Back to top ↑</a>
       </footer>
     </>
