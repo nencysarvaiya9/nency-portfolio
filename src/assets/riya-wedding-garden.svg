@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#E7D7C1"/><stop offset=".52" stop-color="#F4E6D4"/><stop offset="1" stop-color="#9E9B78"/></linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(0 260 -220 0 393 282)" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF8DF"/><stop offset="1" stop-color="#F2D9AE" stop-opacity="0"/></radialGradient>
+    <filter id="grain"><feTurbulence baseFrequency=".7" numOctaves="2" type="fractalNoise"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .27 0 0 0 .12 0"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v800H0z"/>
+  <path fill="url(#sun)" d="M0 0h600v800H0z"/>
+  <path fill="#6C7054" opacity=".56" d="M0 493c124-57 231-22 327-52 97-30 167-83 273-62v421H0V493Z"/>
+  <path fill="#5E634D" opacity=".55" d="M0 611c128-53 222-31 332-44 108-14 159-78 268-62v295H0V611Z"/>
+  <path fill="#E4D9C8" d="M187 800c7-180 25-320 76-367 29-27 63-26 83 4 25 38 37 167 49 363H187Z"/>
+  <path fill="#DDD1BE" d="M202 492c-18-56-16-113 11-147 18-22 40-26 62-15 22 11 38 37 38 68 0 42-19 82-47 104l-64-10Z"/>
+  <path fill="#493A33" d="M195 404c-10-72 14-120 63-122 37-2 59 29 57 78-22-20-44-44-52-68-8 45-30 79-68 112Z"/>
+  <path fill="#55453B" d="M284 521c21-70 37-120 67-139 25-16 58-9 78 15 24 28 30 82 29 403H302l-18-279Z"/>
+  <path fill="#B8846E" d="M325 425c1-43 25-79 62-79 38 0 63 32 63 76v42c0 43-27 73-64 70-37-3-62-35-61-75v-34Z"/>
+  <path fill="#4B3B34" d="M323 422c-8-64 18-105 64-104 41 1 66 36 62 91-25-10-44-30-56-59-14 36-39 62-70 72Z"/>
+  <path stroke="#D8C6AE" stroke-width="8" d="M95 0c103 126 116 238 76 331m117-325c-58 126-63 220-34 312m250-287c-93 99-127 193-115 301"/>
+  <circle cx="146" cy="274" r="28" fill="#F4EBDA"/><circle cx="264" cy="182" r="22" fill="#F3E8D4"/><circle cx="507" cy="227" r="31" fill="#F5ECDD"/>
+  <rect width="600" height="800" filter="url(#grain)" opacity=".18"/>
+</svg>

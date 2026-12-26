@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="42" y1="24" x2="567" y2="770" gradientUnits="userSpaceOnUse"><stop stop-color="#EFE7DC"/><stop offset="1" stop-color="#C6B9A6"/></linearGradient>
+    <linearGradient id="bottle" x1="355" y1="215" x2="467" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#B77D5A"/><stop offset=".5" stop-color="#8F5F49"/><stop offset="1" stop-color="#59453B"/></linearGradient>
+    <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="2" type="fractalNoise"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .31 0 0 0 0 .27 0 0 0 .12 0"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v800H0z"/>
+  <path fill="#FFF9EC" opacity=".6" d="M0 0h250v510H0z"/>
+  <path fill="#D4C7B5" d="M0 515h600v285H0z"/>
+  <path fill="#F4EEE4" opacity=".45" d="m0 600 600-70v270H0z"/>
+  <ellipse cx="309" cy="644" fill="#604A3C" opacity=".17" rx="206" ry="38"/>
+  <path fill="#B7A58C" d="M88 581h421l-28 36H104z"/>
+  <path fill="#E6D7C2" d="M112 559h366v31H112z"/>
+  <path fill="url(#bottle)" d="M369 315c0-28 18-50 37-62v-79h41v79c20 13 37 34 37 62v254c0 25-19 45-43 45h-29c-24 0-43-20-43-45V315Z"/>
+  <path fill="#D2AC83" opacity=".7" d="M382 352c0-15 12-27 27-27h13v244c0 14-10 25-24 25h-16V352Z"/>
+  <path fill="#E9DECC" d="M398 174h56v17h-56z"/>
+  <path fill="#675147" d="M405 180h42v5h-42z"/>
+  <rect x="389" y="406" width="79" height="95" rx="2" fill="#E9DECC"/>
+  <path fill="#675147" d="M405 431h47v2h-47zm5 13h37v2h-37zm-2 15h41v2h-41z"/>
+  <path fill="#EFE7DA" d="M154 492c0-21 17-38 38-38h82c21 0 38 17 38 38v73H154v-73Z"/>
+  <path fill="#D3C3AE" d="M164 498h99v57h-99z"/>
+  <path fill="#FBF8F1" d="M142 558h199v17H142z"/>
+  <path stroke="#8A806F" stroke-width="5" stroke-linecap="round" d="M207 508c11-18 25-26 43-26m-26 48c11-17 26-25 44-23"/>
+  <path stroke="#81725D" stroke-linecap="round" stroke-width="4" d="M218 510c-8-45-24-77-55-104m60 126c8-57 24-100 57-137m-34 113c-1-42 9-82 31-119"/>
+  <ellipse cx="164" cy="400" fill="#71806A" rx="12" ry="29" transform="rotate(-38 164 400)"/>
+  <ellipse cx="277" cy="379" fill="#849078" rx="13" ry="32" transform="rotate(32 277 379)"/>
+  <ellipse cx="255" cy="422" fill="#6D7D66" rx="11" ry="27" transform="rotate(15 255 422)"/>
+  <rect width="600" height="800" filter="url(#grain)" opacity=".16"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="20" y1="0" x2="580" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#E9E0D4"/><stop offset="1" stop-color="#BDAE9B"/></linearGradient>
+    <linearGradient id="window" x1="360" y1="60" x2="560" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF8E9"/><stop offset="1" stop-color="#D2C0A8"/></linearGradient>
+    <linearGradient id="skin" x1="243" y1="150" x2="351" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#D9AC8B"/><stop offset="1" stop-color="#B77E62"/></linearGradient>
+    <linearGradient id="linen" x1="112" y1="428" x2="465" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#F3EDE2"/><stop offset="1" stop-color="#CFC2B1"/></linearGradient>
+    <filter id="grain"><feTurbulence baseFrequency=".7" numOctaves="2" type="fractalNoise"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .28 0 0 0 .12 0"/></filter>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h600v800H0z"/>
+  <path fill="#8B7864" opacity=".19" d="M350 58h210v465H350z"/>
+  <path fill="url(#window)" d="M365 42h205v450H365z"/>
+  <path stroke="#FAF5EB" stroke-width="12" d="M466 42v450M365 255h205"/>
+  <path fill="#D9C8B2" opacity=".48" d="m0 526 310-62 290 112v224H0z"/>
+  <path fill="url(#linen)" d="M82 800c20-208 89-338 217-364 127-25 217 118 226 364H82Z"/>
+  <path fill="#775445" d="M212 279c-35-81-7-170 56-195 75-30 151 22 150 102l-8 113-44 97-127-10-27-107Z"/>
+  <path fill="url(#skin)" d="M253 204c8-53 39-84 83-80 46 3 75 40 71 93l-8 83c-4 40-30 71-70 68-43-3-69-37-72-77l-4-87Z"/>
+  <path fill="#593D34" d="M242 238c-2-71 30-120 94-124 53-4 88 35 89 89-20-10-30-29-35-47-21 25-65 41-135 35l-13 47Z"/>
+  <path fill="#6C473B" d="M250 252c-19 94-6 168 48 187l-78 29-65-57c52-23 60-83 43-149l52-10Z"/>
+  <path stroke="#493832" stroke-linecap="round" stroke-width="3" d="M291 245c8-4 15-4 22 0m47 2c8-3 15-2 21 3"/>
+  <path stroke="#815546" stroke-linecap="round" stroke-width="3" d="m330 278-4 30 12 3m-27 30c16 10 34 10 50 0"/>
+  <path fill="#E8DDD0" d="m271 395 55 38 55-32 56 34 74 365H105l94-352 72-53Z"/>
+  <path stroke="#C1B29F" stroke-width="3" d="m326 434-16 79m71-112 12 112m-95 11 94-8"/>
+  <path fill="#53443B" d="m217 531 53 5-11 138-63 39-19-22 49-64-9-96Zm177-5 47 15-20 100 48 73-25 18-68-77 18-96Z"/>
+  <path fill="#D3B7A0" d="m201 622 40 25 58-34 7 28-68 74-56-26 19-67Zm204 12 41-14 58 73-23 25-73-48-25-20 22-16Z"/>
+  <rect width="600" height="800" filter="url(#grain)" opacity=".16"/>
+</svg>

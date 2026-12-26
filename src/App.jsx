@@ -1,5 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import riyaPortrait from "./assets/riya-portrait.svg";
+import riyaBrandStilllife from "./assets/riya-brand-stilllife.svg";
+import riyaWeddingGarden from "./assets/riya-wedding-garden.svg";
+import riyaFashionEditorial from "./assets/riya-fashion-editorial.svg";
+import riyaPortraitWindow from "./assets/riya-portrait-window.svg";
+import riyaWeddingVows from "./assets/riya-wedding-vows.svg";
 
 const emailAddress = "2210nency@gmail.com";
 const gmailComposeUrl = (subject) =>
@@ -74,19 +80,19 @@ const projects = [
     title: "Frame Creative",
     type: "Personal brand + booking site · Concept project",
     description:
-      "A personality-driven studio site with gallery browsing, service comparisons, FAQ interactions, and guided inquiries.",
+      "A soft editorial photographer identity and mobile-first booking site with a filterable gallery, package tiers, and a guided inquiry.",
     tags: ["Branding", "Portfolio", "Booking"],
     linkLabel: "View case study",
     visual: "booking",
     concept: true,
     category: "Creative studio personal brand",
     deliverables: [
-      "Bold identity with personality-led social media templates",
-      "Font hierarchy, button styles, and hover-state style guide",
-      "Before-and-after visuals and service tier cards",
-      "Mobile-first gallery with expandable lightbox images",
-      "Interactive FAQ accordion",
-      "Three-step inquiry form for service, date/budget, and contact",
+      "Studio Riya monogram, editorial wordmark, and warm neutral identity",
+      "Mobile-first link-in-bio profile with booking status and quick links",
+      "Category-filtered portfolio gallery with keyboard-accessible lightbox",
+      "Three photography packages with starting prices and deliverables",
+      "Expandable FAQ and preselected package cards",
+      "Three-step inquiry form with validation and confirmation state",
     ],
   },
 ];
@@ -468,6 +474,91 @@ const kinetixPlans = [
   },
 ];
 
+const riyaPackages = [
+  {
+    name: "Brand Portrait Session",
+    price: "$350",
+    details: "2 hours · 25 edited high-res photos · 2 outfits",
+    audience: "Founders, creatives, and social media refreshes",
+  },
+  {
+    name: "Lookbook & Campaign",
+    price: "$850",
+    details: "Half-day shoot · 60+ edited photos · Commercial rights",
+    audience: "Boutique fashion, skincare, and jewelry brands",
+  },
+  {
+    name: "Intimate Wedding / Event",
+    price: "$1,800",
+    details: "Up to 6 hours · Online gallery · Sneak peek in 48 hrs",
+    audience: "Elopements, engagements, and private celebrations",
+  },
+];
+
+const riyaWorks = [
+  {
+    category: "Portraits",
+    title: "Soft morning, softer light",
+    image: riyaPortrait,
+    position: "center 37%",
+    alt: "Illustrated natural-light editorial portrait in soft neutral tones",
+  },
+  {
+    category: "Brands",
+    title: "Objects in quiet conversation",
+    image: riyaBrandStilllife,
+    position: "center",
+    alt: "Illustrated ceramic and skincare objects arranged in warm window light",
+  },
+  {
+    category: "Weddings",
+    title: "The day, just as it felt",
+    image: riyaWeddingGarden,
+    position: "center",
+    alt: "Illustrated couple sharing a quiet wedding moment outdoors",
+  },
+  {
+    category: "Brands",
+    title: "A study in texture",
+    image: riyaFashionEditorial,
+    position: "center 30%",
+    alt: "Illustrated fashion editorial in a warm neutral palette",
+  },
+  {
+    category: "Portraits",
+    title: "A little room to be",
+    image: riyaPortraitWindow,
+    position: "center 35%",
+    alt: "Illustrated candid portrait beside a sunlit window",
+  },
+  {
+    category: "Weddings",
+    title: "Golden hour vows",
+    image: riyaWeddingVows,
+    position: "center",
+    alt: "Illustrated couple celebrating an intimate golden-hour wedding",
+  },
+];
+
+const riyaFaqs = [
+  {
+    question: "How far in advance should I book?",
+    answer: "For portraits and brand sessions, 3–4 weeks is usually lovely. Wedding dates are best reserved 3–6 months ahead, especially in spring and autumn.",
+  },
+  {
+    question: "Do you travel for shoots?",
+    answer: "Yes. I’m based in Gujarat and travel for thoughtful stories near and far. Travel is quoted clearly before anything is confirmed.",
+  },
+  {
+    question: "When will I receive my edited gallery?",
+    answer: "Portrait and brand galleries arrive within 2–3 weeks. Wedding galleries take 4–6 weeks, with a small preview shared within 48 hours.",
+  },
+  {
+    question: "What is the booking deposit?",
+    answer: "A 30% retainer secures your date. The remaining balance is due before your session, with every detail shared in your booking note.",
+  },
+];
+
 function KinetixExperience({ dialogRef, onClose }) {
   const [lightMode, setLightMode] = useState(false);
   const [yearly, setYearly] = useState(false);
@@ -647,6 +738,216 @@ function KinetixExperience({ dialogRef, onClose }) {
   );
 }
 
+function StudioRiyaExperience({ dialogRef, onClose }) {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [openFaq, setOpenFaq] = useState(null);
+  const [selectedPackage, setSelectedPackage] = useState("");
+  const [step, setStep] = useState(1);
+  const [inquirySent, setInquirySent] = useState(false);
+  const [formError, setFormError] = useState("");
+  const formRef = useRef(null);
+  const lightboxRef = useRef(null);
+  const today = new Date();
+  const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const visibleWorks = activeCategory === "All"
+    ? riyaWorks
+    : riyaWorks.filter((work) => work.category === activeCategory);
+  const categories = ["All", "Portraits", "Brands", "Weddings"];
+
+  useEffect(() => {
+    if (lightboxIndex !== null) lightboxRef.current?.focus();
+  }, [lightboxIndex]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+    const handleLightboxKeys = (event) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        setLightboxIndex(null);
+      } else if (event.key === "ArrowRight") {
+        setLightboxIndex((current) => (current + 1) % visibleWorks.length);
+      } else if (event.key === "ArrowLeft") {
+        setLightboxIndex((current) => (current - 1 + visibleWorks.length) % visibleWorks.length);
+      }
+    };
+    window.addEventListener("keydown", handleLightboxKeys);
+    return () => window.removeEventListener("keydown", handleLightboxKeys);
+  }, [lightboxIndex, visibleWorks.length]);
+
+  const selectPackage = (packageName) => {
+    setSelectedPackage(packageName);
+    setStep(1);
+    setFormError("");
+    document.getElementById("riya-booking")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const advanceStep = () => {
+    if (step === 1 && !selectedPackage) {
+      setFormError("Choose a package to continue.");
+      return;
+    }
+    const fields = formRef.current?.querySelectorAll(`[data-booking-step="${step}"] input, [data-booking-step="${step}"] select, [data-booking-step="${step}"] textarea`) || [];
+    const invalidField = [...fields].find((field) => !field.checkValidity());
+    if (invalidField) {
+      invalidField.reportValidity();
+      return;
+    }
+    setFormError("");
+    setStep((current) => Math.min(current + 1, 3));
+  };
+
+  const submitInquiry = (event) => {
+    event.preventDefault();
+    const fields = formRef.current?.querySelectorAll('[data-booking-step="3"] input, [data-booking-step="3"] textarea') || [];
+    const invalidField = [...fields].find((field) => !field.checkValidity());
+    if (invalidField) {
+      invalidField.reportValidity();
+      return;
+    }
+    setInquirySent(true);
+    setFormError("");
+  };
+
+  return (
+    <section
+      className="riya-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="riya-wordmark"
+      tabIndex={-1}
+      ref={dialogRef}
+    >
+      <header className="riya-nav">
+        <a className="riya-wordmark" href="#riya-home" id="riya-wordmark">STUDIO RIYA<span>VISUALS &amp; EDITORIAL</span></a>
+        <nav aria-label="Studio Riya navigation"><a href="#riya-gallery">Work</a><a href="#riya-services">Services</a><a href="#riya-booking">Inquire</a></nav>
+        <button className="riya-close" type="button" onClick={onClose} aria-label="Close Studio Riya concept">×</button>
+      </header>
+
+      <main className="riya-page" id="riya-home">
+        <section className="riya-profile">
+          <div className="riya-profile-image"><img src={riyaPortrait} alt="Illustrated Studio Riya photographer portrait" /></div>
+          <p className="riya-eyebrow">PHOTOGRAPHER · GUJARAT, INDIA</p>
+          <h1>Studio Riya</h1>
+          <p className="riya-tagline">Honest light. Timeless stories.</p>
+          <p className="riya-bio">Portraits, intimate celebrations, and thoughtful brand stories—made with a little room to breathe.</p>
+          <span className="riya-status"><i /> Now Booking — Q1 2027</span>
+          <div className="riya-quick-links">
+            <a className="riya-quick-primary" href="#riya-booking">Book a shoot <span>↗</span></a>
+            <a href="#riya-gallery">View gallery <span>↓</span></a>
+            <a href="#riya-booking">WhatsApp / Email <span>↗</span></a>
+          </div>
+          <div className="riya-monogram" aria-label="Studio Riya SR monogram"><span>SR</span></div>
+        </section>
+
+        <section className="riya-gallery-section" id="riya-gallery">
+          <div className="riya-section-heading">
+            <div><p className="riya-eyebrow">A FEW THINGS I’VE SEEN</p><h2>Selected works<span> (06)</span></h2></div>
+            <p>Small moments, held with care.</p>
+          </div>
+          <div className="riya-gallery-tabs" role="group" aria-label="Filter photographs by category">
+            {categories.map((category) => <button type="button" key={category} className={activeCategory === category ? "active" : ""} aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}</button>)}
+          </div>
+          <div className="riya-gallery-grid">
+            {visibleWorks.map((work, index) => (
+              <button
+                type="button"
+                className={`riya-gallery-item riya-work-${riyaWorks.indexOf(work) + 1}`}
+                key={work.title}
+                onClick={() => setLightboxIndex(index)}
+                aria-label={`View ${work.category.toLowerCase()} photograph: ${work.title}`}
+              >
+                <img src={work.image} alt={work.alt} loading="lazy" style={{ objectPosition: work.position }} />
+                <span className="riya-gallery-caption"><small>{work.category}</small><b>{work.title}</b><i>↗</i></span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="riya-services" id="riya-services">
+          <div className="riya-section-heading">
+            <div><p className="riya-eyebrow">A LITTLE ABOUT THE EXPERIENCE</p><h2>Made for your kind of story.</h2></div>
+            <p>Gentle guidance, thoughtful details, and photographs that still feel like you.</p>
+          </div>
+          <div className="riya-package-grid">
+            {riyaPackages.map((packageItem, index) => (
+              <article className={`riya-package${selectedPackage === packageItem.name ? " selected" : ""}`} key={packageItem.name}>
+                <span className="riya-package-number">0{index + 1}</span>
+                <p className="riya-eyebrow">{packageItem.audience}</p>
+                <h3>{packageItem.name}</h3>
+                <div className="riya-price">From <b>{packageItem.price}</b></div>
+                <p className="riya-package-details">{packageItem.details}</p>
+                <button type="button" onClick={() => selectPackage(packageItem.name)}>Select package <span>↗</span></button>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="riya-approach">
+          <div><p className="riya-eyebrow">A GOOD THING TAKES A LITTLE TRUST</p><h2>Easy from the<br /><em>first hello.</em></h2></div>
+          <p>We’ll talk about what matters to you, find a place that feels right, and make photographs at your own pace. No stiff poses, no hurry—just honest moments, gently noticed.</p>
+          <span className="riya-approach-mark">SR</span>
+        </section>
+
+        <section className="riya-faq">
+          <div className="riya-section-heading"><div><p className="riya-eyebrow">A FEW THINGS YOU MAY WONDER</p><h2>Good to know.</h2></div></div>
+          <div className="riya-faq-list">
+            {riyaFaqs.map((faq, index) => (
+              <article className={`riya-faq-item${openFaq === index ? " is-open" : ""}`} key={faq.question}>
+                <button type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span>{faq.question}</span><b>{openFaq === index ? "−" : "+"}</b></button>
+                {openFaq === index && <p>{faq.answer}</p>}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="riya-booking" id="riya-booking">
+          <div className="riya-booking-intro">
+            <p className="riya-eyebrow">TELL ME A LITTLE ABOUT IT</p>
+            <h2>Let’s make<br /><em>something lasting.</em></h2>
+            <p>Share what you’re dreaming up. I’ll be back in your inbox within 24 hours.</p>
+            <span className="riya-booking-stamp">A NOTE<br />TO RIYA <b>SR</b></span>
+          </div>
+          <div className="riya-form-wrap">
+            {inquirySent ? (
+              <div className="riya-confirmation" role="status">
+                <span>SR</span><p className="riya-eyebrow">THANK YOU FOR REACHING OUT</p><h3>Inquiry received.</h3><p>Riya will reply within 24 hours. Until then, take a little look at the gallery again.</p><button type="button" onClick={() => { setInquirySent(false); setStep(1); setSelectedPackage(""); }}>Send another inquiry</button>
+              </div>
+            ) : (
+              <form className="riya-form" ref={formRef} onSubmit={submitInquiry}>
+                <div className="riya-form-heading"><span>STEP 0{step} / 03</span><div className="riya-step-track"><i style={{ width: `${step * 33.333}%` }} /></div></div>
+                {step === 1 && <div className="riya-form-step" data-booking-step="1"><h3>What are we making together?</h3><p>Choose the package that feels closest. We can refine the details later.</p><div className="riya-service-options">{riyaPackages.map((packageItem) => <button type="button" key={packageItem.name} className={selectedPackage === packageItem.name ? "selected" : ""} onClick={() => { setSelectedPackage(packageItem.name); setFormError(""); }}><span className="riya-radio">{selectedPackage === packageItem.name ? "•" : ""}</span><span><b>{packageItem.name}</b><small>From {packageItem.price}</small></span><i>↗</i></button>)}</div></div>}
+                {step === 2 && <div className="riya-form-step" data-booking-step="2"><h3>Let’s find a good time and place.</h3><p>Tell me what you have in mind. The date can be flexible.</p><label>Preferred date<input type="date" name="date" min={minDate} required /></label><label>Location<input type="text" name="location" placeholder="City, venue, or somewhere in mind" required minLength={2} /></label><label>Estimated budget<select name="budget" defaultValue="" required><option value="" disabled>Select a range</option><option>$300–$500</option><option>$500–$1,000</option><option>$1,000–$2,000</option><option>$2,000+</option></select></label></div>}
+                {step === 3 && <div className="riya-form-step" data-booking-step="3"><h3>A name to go with the story.</h3><p>Your details stay between us. I’ll reply within 24 hours.</p><label>Your name<input name="name" autoComplete="name" placeholder="Full name" required minLength={2} /></label><label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label><label>A little more about your idea<textarea name="notes" placeholder="What are you celebrating, making, or hoping to remember?" rows="3" required minLength={8} /></label></div>}
+                {formError && <p className="riya-form-error" role="alert">{formError}</p>}
+                <div className="riya-form-actions">{step > 1 && <button className="riya-back" type="button" onClick={() => { setStep((current) => current - 1); setFormError(""); }}>← Back</button>}{step < 3 ? <button className="riya-next" type="button" onClick={advanceStep}>Continue <span>→</span></button> : <button className="riya-next" type="submit">Send inquiry <span>↗</span></button>}</div>
+                <small className="riya-form-note">No commitment, just a conversation.</small>
+              </form>
+            )}
+          </div>
+        </section>
+
+        <footer className="riya-footer">
+          <a className="riya-footer-brand" href="#riya-home"><span className="riya-footer-monogram">SR</span><span>STUDIO RIYA<small>VISUALS &amp; EDITORIAL</small></span></a>
+          <p>Honest light.<br />Timeless stories.</p>
+          <div className="riya-social-links"><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://pinterest.com" target="_blank" rel="noreferrer">Pinterest ↗</a><a href="https://behance.net" target="_blank" rel="noreferrer">Behance ↗</a></div>
+          <span className="riya-credit"><small>Illustrative imagery · self-initiated concept</small>Designed &amp; built by <b>Nency.builds</b></span>
+          <button type="button" onClick={onClose}>Back to portfolio ↑</button>
+        </footer>
+      </main>
+
+      {lightboxIndex !== null && visibleWorks[lightboxIndex] && (
+        <div className="riya-lightbox" role="dialog" aria-modal="true" aria-label="Portfolio photograph viewer" tabIndex={-1} ref={lightboxRef} onMouseDown={(event) => { if (event.target === event.currentTarget) setLightboxIndex(null); }}>
+          <button className="riya-lightbox-close" type="button" aria-label="Close photograph viewer" onClick={() => setLightboxIndex(null)}>×</button>
+          <button className="riya-lightbox-prev" type="button" aria-label="Previous photograph" onClick={() => setLightboxIndex((current) => (current - 1 + visibleWorks.length) % visibleWorks.length)}>←</button>
+          <figure><img src={visibleWorks[lightboxIndex].image} alt={visibleWorks[lightboxIndex].alt} /><figcaption><span>{visibleWorks[lightboxIndex].category}</span>{visibleWorks[lightboxIndex].title}<small>{String(lightboxIndex + 1).padStart(2, "0")} / {String(visibleWorks.length).padStart(2, "0")}</small></figcaption></figure>
+          <button className="riya-lightbox-next" type="button" aria-label="Next photograph" onClick={() => setLightboxIndex((current) => (current + 1) % visibleWorks.length)}>→</button>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function ThreeScene() {
   const mountRef = useRef(null);
 
@@ -780,7 +1081,9 @@ function App() {
     previousFocusRef.current = document.activeElement;
     conceptDialogRef.current?.focus();
     const closeOnEscape = (event) => {
-      if (event.key === "Escape") setSelectedProject(null);
+      if (event.key === "Escape" && !document.querySelector(".riya-lightbox")) {
+        setSelectedProject(null);
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => {
@@ -1046,6 +1349,11 @@ function App() {
             />
           ) : selectedProject.visual === "saas" ? (
             <KinetixExperience
+              dialogRef={conceptDialogRef}
+              onClose={() => setSelectedProject(null)}
+            />
+          ) : selectedProject.visual === "booking" ? (
+            <StudioRiyaExperience
               dialogRef={conceptDialogRef}
               onClose={() => setSelectedProject(null)}
             />
