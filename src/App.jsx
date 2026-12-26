@@ -55,19 +55,18 @@ const projects = [
     title: "Orbit",
     type: "SaaS landing page · Concept project",
     description:
-      "A polished productivity platform concept with clear visual systems, pricing controls, and a responsive bento-grid layout.",
+      "A calm productivity workspace concept with a Kinetix-branded SaaS landing page, keyboard-first workflows, and a responsive bento-grid.",
     tags: ["UI/UX", "SaaS", "Interaction"],
     linkLabel: "View case study",
     visual: "saas",
     concept: true,
     category: "Minimal productivity platform",
     deliverables: [
-      "Geometric app icon and flexible logo system",
-      "UI component kit with buttons, cards, badges, and color tokens",
-      "Dashboard mockups and abstract bento-grid feature visuals",
-      "Modern, responsive product landing page",
-      "Monthly/yearly pricing toggle with dynamic prices",
-      "Light and dark mode switcher using CSS variables",
+      "Kinetix app icon, wordmark, and dark/light design tokens",
+      "Responsive dashboard hero and five-feature bento grid",
+      "Interactive monthly/yearly pricing for Starter, Pro, and Team",
+      "Light/dark mode switcher powered by CSS variables",
+      "Workflow, social proof, and email waitlist sections",
     ],
   },
   {
@@ -437,6 +436,213 @@ function BakeryExperience({ dialogRef, onClose }) {
       <a className="bakery-cart-floating" href="#luma-menu" aria-label={`Pickup bag with ${cartCount} items`}>
         Pickup bag <b>{cartCount}</b>
       </a>
+    </section>
+  );
+}
+
+const kinetixPlans = [
+  {
+    name: "Starter",
+    monthly: "$0",
+    yearly: "$0",
+    suffix: "",
+    audience: "Solo builders & students",
+    features: ["Unlimited personal tasks", "Basic focus timer", "7-day history"],
+  },
+  {
+    name: "Pro",
+    monthly: "$12",
+    yearly: "$9.50",
+    suffix: " / mo",
+    audience: "Freelancers & creators",
+    popular: true,
+    features: ["Unlimited workspaces", "⌘K workflows", "Custom themes", "Offline mode"],
+  },
+  {
+    name: "Team",
+    monthly: "$29",
+    yearly: "$23",
+    suffix: " / seat",
+    audience: "Growing remote teams",
+    features: ["Shared roadmaps", "Real-time presence", "Priority support", "SSO"],
+  },
+];
+
+function KinetixExperience({ dialogRef, onClose }) {
+  const [lightMode, setLightMode] = useState(false);
+  const [yearly, setYearly] = useState(false);
+  const [waitlistSent, setWaitlistSent] = useState(false);
+
+  const submitWaitlist = (event) => {
+    event.preventDefault();
+    if (!event.currentTarget.reportValidity()) return;
+    setWaitlistSent(true);
+  };
+
+  return (
+    <section
+      className="kinetix-dialog"
+      data-theme={lightMode ? "light" : "dark"}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="kinetix-brand"
+      tabIndex={-1}
+      ref={dialogRef}
+    >
+      <header className="kinetix-nav">
+        <a className="kinetix-brand" href="#kinetix-home" id="kinetix-brand">
+          <span className="kinetix-app-icon" aria-hidden="true">K</span>
+          kinetix
+        </a>
+        <nav aria-label="Kinetix navigation">
+          <a href="#kinetix-features">Features</a>
+          <a href="#kinetix-workflow">Workflow</a>
+          <a href="#kinetix-pricing">Pricing</a>
+        </nav>
+        <div className="kinetix-nav-actions">
+          <button
+            className="kinetix-theme-toggle"
+            type="button"
+            onClick={() => setLightMode((current) => !current)}
+            aria-label={`Switch to ${lightMode ? "dark" : "light"} mode`}
+            aria-pressed={lightMode}
+          >
+            <span aria-hidden="true">{lightMode ? "☾" : "☼"}</span>
+            <span>{lightMode ? "Light" : "Dark"}</span>
+          </button>
+          <a className="kinetix-button kinetix-button-primary" href="#kinetix-pricing">Start free <span>↗</span></a>
+          <button className="kinetix-close" type="button" onClick={onClose} aria-label="Close Kinetix concept">×</button>
+        </div>
+      </header>
+
+      <main className="kinetix-page">
+        <section className="kinetix-hero" id="kinetix-home">
+          <div className="kinetix-hero-copy">
+            <a className="kinetix-release" href="#kinetix-workflow">v2.4 is now live <span>·</span> Faster Sync <b>→</b></a>
+            <p className="kinetix-eyebrow"><span /> CALM SOFTWARE FOR FOCUSED WORK</p>
+            <h1>Organize work.<br /><em>Protect your focus.</em></h1>
+            <p className="kinetix-lede">The minimalist workspace built for designers, developers, and teams who value clarity over clutter.</p>
+            <div className="kinetix-hero-actions">
+              <a className="kinetix-button kinetix-button-primary" href="#kinetix-pricing">Start for free <span>↗</span></a>
+              <a className="kinetix-button kinetix-button-ghost" href="#kinetix-workflow"><span>▷</span> Watch 60s demo</a>
+            </div>
+            <p className="kinetix-hero-note"><span>✳</span> No credit card. No noisy notifications. Just your next clear step.</p>
+          </div>
+          <div className="kinetix-hero-visual" aria-label="Preview of the Kinetix project dashboard">
+            <div className="kinetix-dashboard">
+              <div className="kinetix-dash-top">
+                <span className="kinetix-mini-mark">K</span><b>Studio workspace</b><span className="kinetix-online"><i /> All changes saved</span>
+              </div>
+              <div className="kinetix-dash-body">
+                <aside><b>Workspace</b><span className="is-current">◈ &nbsp; My tasks</span><span>◷ &nbsp; Focus</span><span>▤ &nbsp; Roadmap</span><small>YOUR SPACES</small><span>◌ &nbsp; Website refresh</span><span>◌ &nbsp; Q3 launch</span></aside>
+                <div className="kinetix-board">
+                  <div className="kinetix-board-head"><div><small>MONDAY, JUNE 16</small><b>Your focus, in one place.</b></div><span className="kinetix-avatar">N</span></div>
+                  <div className="kinetix-focus-card"><span className="kinetix-focus-icon">◷</span><div><b>Design the new homepage</b><small>Website refresh · Today</small></div><span className="kinetix-priority">IN FOCUS</span></div>
+                  <div className="kinetix-progress-row"><span>Today’s progress</span><b>3 of 5 tasks</b></div>
+                  <div className="kinetix-progress"><span /></div>
+                  <div className="kinetix-dash-task"><i /> Review the type scale <span>10:30</span></div>
+                  <div className="kinetix-dash-task"><i /> Share first direction <span>01:00</span></div>
+                </div>
+              </div>
+              <div className="kinetix-command-float"><span>⌘ K</span> &nbsp; Search anything or jump to... <b>↵</b></div>
+            </div>
+            <span className="kinetix-orb orb-one" /><span className="kinetix-orb orb-two" />
+          </div>
+        </section>
+
+        <section className="kinetix-proof" aria-label="Teams who trust Kinetix">
+          <p>CLARITY FOR TEAMS BUILDING WHAT’S NEXT</p>
+          <div><b>northstar</b><b>mono<span>.</span></b><b><i>✳</i> pulse</b><b>frame</b><b>orbit</b></div>
+        </section>
+
+        <section className="kinetix-features" id="kinetix-features">
+          <div className="kinetix-section-intro">
+            <p className="kinetix-eyebrow">LESS TOOLING. MORE MOMENTUM.</p>
+            <h2>Everything in its place.<br /><em>Nothing in your way.</em></h2>
+            <p>Small, thoughtful tools that help good work move forward.</p>
+          </div>
+          <div className="kinetix-bento">
+            <article className="kinetix-feature-card command-card">
+              <div><p className="kinetix-eyebrow">01 / COMMAND PALETTE</p><h3>Move at the speed of thought.</h3><p>Your whole workspace, one shortcut away.</p></div>
+              <div className="kinetix-palette">
+                <div><span>⌕</span> What would you like to do?<kbd>ESC</kbd></div>
+                <small>QUICK ACTIONS</small><span className="kinetix-action-row"><b>＋</b> Create task <kbd>N</kbd></span><span className="kinetix-action-row"><b>◷</b> Start focus timer <kbd>F</kbd></span><span className="kinetix-action-row"><b>◈</b> Switch workspace <kbd>⌘ 1</kbd></span>
+              </div>
+            </article>
+            <article className="kinetix-feature-card focus-card">
+              <div><p className="kinetix-eyebrow">02 / FOCUS CYCLES</p><h3>Deep work, uninterrupted.</h3></div>
+              <div className="kinetix-timer"><span>25:00</span><small>FOCUS SESSION</small></div>
+              <div className="kinetix-dnd"><i /> Do Not Disturb <span>ON</span></div>
+            </article>
+            <article className="kinetix-feature-card keys-card">
+              <div><p className="kinetix-eyebrow">03 / KEYBOARD FIRST</p><h3>Zero mouse required.</h3></div>
+              <div className="kinetix-keycaps"><kbd>⌘</kbd><kbd>K</kbd><kbd>N</kbd><kbd>Space</kbd></div>
+              <p>Keep your hands where ideas happen.</p>
+            </article>
+            <article className="kinetix-feature-card sync-card">
+              <div><p className="kinetix-eyebrow">04 / INSTANT SYNC</p><h3>Offline-ready speed.</h3></div>
+              <div className="kinetix-sync-visual"><span>12<small>ms</small></span><svg viewBox="0 0 220 50" role="img" aria-label="A smooth low-latency sync waveform"><path d="M0 26h25l9-15 12 30 14-21 10 6h20l11-12 12 23 14-17 11 6h18l12-14 12 24 11-10h19" /></svg></div>
+              <p><i /> Synced across every device</p>
+            </article>
+            <article className="kinetix-feature-card roadmap-card">
+              <div><p className="kinetix-eyebrow">05 / SMART ROADMAP</p><h3>Visual timelines without the mess.</h3><p>See what’s moving, what’s next, and what’s already shipped.</p></div>
+              <div className="kinetix-roadmap">
+                <div><b>BACKLOG</b><span><i style={{ width: "43%" }} /></span><small>Homepage audit</small><span><i style={{ width: "64%" }} /></span><small>Customer interviews</small></div>
+                <div><b>IN PROGRESS</b><span><i style={{ width: "76%" }} /></span><small>Visual direction</small><span><i style={{ width: "36%" }} /></span><small>Mobile prototype</small></div>
+                <div><b>SHIPPED</b><span><i style={{ width: "100%" }} /></span><small>Design system</small><span><i style={{ width: "100%" }} /></span><small>Core navigation</small></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section className="kinetix-workflow" id="kinetix-workflow">
+          <div className="kinetix-workflow-copy">
+            <p className="kinetix-eyebrow">A LITTLE LESS BUSYWORK</p>
+            <h2>Make room for<br /><em>the work that matters.</em></h2>
+            <p>Capture the thought, give it your attention, and move it forward. Kinetix keeps your process simple so your ideas can get somewhere.</p>
+            <a href="#kinetix-pricing" className="kinetix-text-link">Find your flow <span>↗</span></a>
+          </div>
+          <div className="kinetix-steps">
+            <div><span>01</span><i>⌕</i><section><b>Capture</b><small>Get it out of your head and into your workspace.</small></section></div>
+            <div><span>02</span><i>◷</i><section><b>Focus</b><small>Protect a little time for your next important thing.</small></section></div>
+            <div><span>03</span><i>↗</i><section><b>Move forward</b><small>See progress clearly. Celebrate what’s done.</small></section></div>
+          </div>
+        </section>
+
+        <section className="kinetix-pricing" id="kinetix-pricing">
+          <div className="kinetix-section-intro">
+            <p className="kinetix-eyebrow">SIMPLE PLANS, ROOM TO GROW</p>
+            <h2>A calmer way to <em>get things done.</em></h2>
+            <p>Start small. Find your rhythm. Bring your team along.</p>
+          </div>
+          <div className="kinetix-billing" role="group" aria-label="Choose billing period">
+            <button type="button" className={!yearly ? "active" : ""} onClick={() => setYearly(false)} aria-pressed={!yearly}>Monthly</button>
+            <button type="button" className={yearly ? "active" : ""} onClick={() => setYearly(true)} aria-pressed={yearly}>Yearly <span>Save 20%</span></button>
+          </div>
+          <div className="kinetix-plans">
+            {kinetixPlans.map((plan) => (
+              <article className={`kinetix-plan${plan.popular ? " is-popular" : ""}`} key={plan.name}>
+                {plan.popular && <span className="kinetix-popular">MOST POPULAR</span>}
+                <p>{plan.name}</p>
+                <div className="kinetix-price"><strong>{yearly ? plan.yearly : plan.monthly}</strong><span>{plan.suffix}</span></div>
+                <small className="kinetix-audience">{plan.audience}</small>
+                <a className={plan.popular ? "kinetix-button kinetix-button-primary" : "kinetix-button kinetix-button-ghost"} href="#kinetix-waitlist">Choose {plan.name} <span>↗</span></a>
+                <ul>{plan.features.map((feature) => <li key={feature}><span>✓</span>{feature}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <footer className="kinetix-footer" id="kinetix-waitlist">
+          <div className="kinetix-footer-top">
+            <div className="kinetix-footer-brand"><a className="kinetix-brand" href="#kinetix-home"><span className="kinetix-app-icon">K</span>kinetix</a><p>Calm software for focused work.</p></div>
+            <div><b>PRODUCT</b><a href="#kinetix-features">Features</a><a href="#kinetix-workflow">Workflow</a><a href="#kinetix-pricing">Pricing</a></div>
+            <div><b>COMPANY</b><a href="#kinetix-home">About Kinetix</a><a href="#kinetix-workflow">Our approach</a><a href="#kinetix-home">Changelog</a></div>
+            <div className="kinetix-waitlist"><b>NOTES FOR YOUR NEXT FOCUS SESSION</b>{waitlistSent ? <p role="status">You’re on the list. Stay in your flow.</p> : <form onSubmit={submitWaitlist}><label className="visually-hidden" htmlFor="kinetix-email">Email address</label><input id="kinetix-email" type="email" placeholder="you@somewhere.com" required /><button type="submit" aria-label="Join the Kinetix waitlist">↗</button></form>}<small>One thoughtful update now and then.</small></div>
+          </div>
+          <div className="kinetix-footer-bottom"><span>© KINETIX · A SELF-INITIATED CONCEPT PROJECT</span><span>Brand &amp; UI engineered by <b>Nency.builds</b></span><button type="button" onClick={onClose}>Back to portfolio ↗</button></div>
+        </footer>
+      </main>
     </section>
   );
 }
@@ -835,6 +1041,11 @@ function App() {
         >
           {selectedProject.visual === "bakery" ? (
             <BakeryExperience
+              dialogRef={conceptDialogRef}
+              onClose={() => setSelectedProject(null)}
+            />
+          ) : selectedProject.visual === "saas" ? (
+            <KinetixExperience
               dialogRef={conceptDialogRef}
               onClose={() => setSelectedProject(null)}
             />
