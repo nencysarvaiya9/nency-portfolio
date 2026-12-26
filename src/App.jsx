@@ -32,13 +32,63 @@ const projects = [
   },
   {
     number: "03",
-    title: "Serein",
-    type: "Brand identity · Self-initiated concept",
+    title: "Luma Bakery",
+    type: "Brand identity + website · Concept project",
     description:
-      "A concept identity for a slow-living brand, exploring a calm wordmark, tactile colors, and social-ready layouts.",
-    tags: ["Identity", "Typography", "Social"],
-    linkLabel: "View concept",
-    visual: "identity",
+      "A warm bakery identity and interactive café experience, from packaging and social launch graphics to a filterable menu.",
+    tags: ["Branding", "Packaging", "Web"],
+    linkLabel: "View case study",
+    visual: "bakery",
+    concept: true,
+    category: "Artisanal bakery & café",
+    deliverables: [
+      "Minimalist logo system with wordmark and round packaging stamp",
+      "Warm palette with editorial serif and clean sans-serif typography",
+      "Coffee sleeve, pastry box, and 3-slide Instagram launch mockups",
+      "Responsive landing page with smooth-scroll animations",
+      "Filterable menu for All, Coffee, Pastries, and Seasonal",
+      "Pre-order or table-booking modal with validation",
+    ],
+  },
+  {
+    number: "04",
+    title: "Orbit",
+    type: "SaaS landing page · Concept project",
+    description:
+      "A polished productivity platform concept with clear visual systems, pricing controls, and a responsive bento-grid layout.",
+    tags: ["UI/UX", "SaaS", "Interaction"],
+    linkLabel: "View case study",
+    visual: "saas",
+    concept: true,
+    category: "Minimal productivity platform",
+    deliverables: [
+      "Geometric app icon and flexible logo system",
+      "UI component kit with buttons, cards, badges, and color tokens",
+      "Dashboard mockups and abstract bento-grid feature visuals",
+      "Modern, responsive product landing page",
+      "Monthly/yearly pricing toggle with dynamic prices",
+      "Light and dark mode switcher using CSS variables",
+    ],
+  },
+  {
+    number: "05",
+    title: "Frame Creative",
+    type: "Personal brand + booking site · Concept project",
+    description:
+      "A personality-driven studio site with gallery browsing, service comparisons, FAQ interactions, and guided inquiries.",
+    tags: ["Branding", "Portfolio", "Booking"],
+    linkLabel: "View case study",
+    visual: "booking",
+    concept: true,
+    category: "Creative studio personal brand",
+    deliverables: [
+      "Bold identity with personality-led social media templates",
+      "Font hierarchy, button styles, and hover-state style guide",
+      "Before-and-after visuals and service tier cards",
+      "Mobile-first gallery with expandable lightbox images",
+      "Interactive FAQ accordion",
+      "Three-step inquiry form for service, date/budget, and contact",
+    ],
   },
 ];
 
@@ -324,16 +374,17 @@ function App() {
           </div>
           <div className="project-grid">
             {projects.map((project) => {
-              const isConcept = project.visual === "identity";
+              const isConcept = Boolean(project.concept);
               const visualContent = (
                 <>
                   <span className="project-number">{project.number}</span>
                   {isConcept ? (
-                    <div className="identity-art" aria-hidden="true">
-                      <span className="identity-kicker">BOTANICAL GOODS · EST. 2025</span>
-                      <strong>serein</strong>
-                      <i>slow down, softly.</i>
-                      <span className="identity-seal">S<br />—<br />01</span>
+                    <div className="concept-art" aria-hidden="true">
+                      <span className="concept-kicker">{project.category}</span>
+                      <strong>{project.title}</strong>
+                      {project.visual === "bakery" && <i>freshly considered</i>}
+                      {project.visual === "saas" && <i>clarity at every step</i>}
+                      {project.visual === "booking" && <i>work beautifully</i>}
                     </div>
                   ) : (
                     <>
@@ -470,27 +521,33 @@ function App() {
             tabIndex={-1}
             ref={conceptDialogRef}
           >
-            <button className="concept-close" type="button" onClick={() => setSelectedProject(null)} aria-label="Close Serein concept">
+            <button className="concept-close" type="button" onClick={() => setSelectedProject(null)} aria-label={`Close ${selectedProject.title} case study`}>
               ×
             </button>
-            <div className="concept-preview">
-              <div className="identity-art" aria-hidden="true">
-                <span className="identity-kicker">BOTANICAL GOODS · EST. 2025</span>
-                <strong>serein</strong>
-                <i>slow down, softly.</i>
-                <span className="identity-seal">S<br />—<br />01</span>
+            <div className={`concept-preview visual-${selectedProject.visual}`}>
+              <div className="concept-art" aria-hidden="true">
+                <span className="concept-kicker">{selectedProject.category}</span>
+                <strong>{selectedProject.title}</strong>
+                {selectedProject.visual === "bakery" && <i>freshly considered</i>}
+                {selectedProject.visual === "saas" && <i>clarity at every step</i>}
+                {selectedProject.visual === "booking" && <i>work beautifully</i>}
               </div>
             </div>
-            <p className="section-label">Self-initiated brand concept</p>
-            <h2 id="concept-title">Serein</h2>
+            <p className="section-label">Self-initiated concept project</p>
+            <h2 id="concept-title">{selectedProject.title}</h2>
             <p className="concept-description">
-              A gentle visual direction for an imagined botanical and slow-living brand. The concept pairs an editorial wordmark with a muted, earthy palette and a calm social identity.
+              {selectedProject.description}
             </p>
+            <ul className="concept-deliverables">
+              {selectedProject.deliverables.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
             <p className="concept-disclaimer">Exploratory portfolio concept · Not commissioned client work</p>
-            <a className="contact-button" href={mailtoUrl("Let’s talk about the Serein concept")}>
-              Discuss a brand project <span>↗</span>
+            <a className="contact-button" href={mailtoUrl(`Let’s discuss ${selectedProject.title}`)}>
+              Discuss a similar project <span>↗</span>
             </a>
-            <p className="email-fallback">Or <a href={gmailComposeUrl("Let’s talk about the Serein concept")} target="_blank" rel="noreferrer">open Gmail</a></p>
+            <p className="email-fallback">Or <a href={gmailComposeUrl(`Let’s discuss ${selectedProject.title}`)} target="_blank" rel="noreferrer">open Gmail</a></p>
           </section>
         </div>
       )}

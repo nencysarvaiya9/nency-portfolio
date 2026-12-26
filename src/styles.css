@@ -247,7 +247,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
 .work { border-top: 1px solid var(--line); }
 .section-heading { display: flex; justify-content: space-between; align-items: center; }
 .section-heading span { font-family: "DM Mono", monospace; font-size: 10px; color: rgba(23,23,26,0.55); }
-.project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 38px; }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
 .project-card { border-top: 0; }
 .project-visual {
   position: relative;
@@ -261,6 +261,42 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outlin
 button.project-visual { width: 100%; padding: 0; border: 0; color: inherit; text-align: left; cursor: pointer; }
 .project-visual.visual-portfolio { background: #d9dfcf; }
 .project-visual.visual-identity { background: #e7ddd0; }
+.project-visual.visual-bakery { background: #e8b88a; }
+.project-visual.visual-saas { background: #cbd4f5; }
+.project-visual.visual-booking { background: #c7d5c4; }
+.concept-art {
+  position: absolute;
+  inset: 12% 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(23,23,26,0.12);
+  color: var(--ink);
+  box-shadow: 12px 16px 35px rgba(23,23,26,0.1);
+  text-align: center;
+  transition: transform 450ms ease;
+}
+.visual-bakery .concept-art { background: #f7eddb; transform: rotate(-3deg); }
+.visual-saas .concept-art { background: linear-gradient(135deg, #f7f8ff 0%, #b8c3ef 100%); transform: rotate(2deg); }
+.visual-booking .concept-art { background: #edf1e8; transform: rotate(-2deg); }
+.project-card:hover .concept-art { transform: rotate(0) scale(1.035); }
+.concept-kicker {
+  max-width: 80%;
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.concept-art strong {
+  margin: 24px 12px 8px;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(38px, 4vw, 62px);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+.concept-art i { font-family: "Instrument Serif", serif; font-size: 16px; }
 .visual-caption {
   position: absolute;
   z-index: 3;
@@ -451,6 +487,21 @@ button.project-visual { width: 100%; padding: 0; border: 0; color: inherit; text
   letter-spacing: -0.05em;
 }
 .concept-description { margin: 0; color: rgba(23,23,26,0.7); font-size: 13px; line-height: 1.75; }
+.concept-deliverables {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 18px 18px 18px 36px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: rgba(23,23,26,0.72);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.concept-preview .concept-art { inset: 12% 18%; }
+.concept-preview.visual-bakery { background: #e8b88a; }
+.concept-preview.visual-saas { background: #cbd4f5; }
+.concept-preview.visual-booking { background: #c7d5c4; }
 .concept-disclaimer { margin: 16px 0 20px; font-family: "DM Mono", monospace; font-size: 9px; color: rgba(23,23,26,0.56); }
 
 footer {
@@ -476,6 +527,7 @@ footer > a:last-child { text-align: right; }
   .hero h1 { font-size: clamp(66px, 13vw, 112px); }
   .scene { width: 430px; height: 430px; right: -180px; top: 58%; opacity: 0.65; }
   .about-grid, .services-layout { grid-template-columns: 1fr; gap: 38px; }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-visual { height: 330px; }
 }
 
